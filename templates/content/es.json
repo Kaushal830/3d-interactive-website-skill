@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "Studio | Objetos de cromo líquido",
+    "description": "Un objeto, luz diseñada. Una muestra 3D guiada por el scroll."
+  },
+  "ui": {
+    "skip": "Saltar al contenido",
+    "soundOn": "Sonido activado",
+    "soundOff": "Sonido desactivado",
+    "tilt": "Inclinar"
+  },
+  "nav": {
+    "brand": "STUDIO",
+    "links": [
+      {
+        "label": "Oficio",
+        "href": "/#craft"
+      },
+      {
+        "label": "Trabajo",
+        "href": "/work"
+      },
+      {
+        "label": "Nosotros",
+        "href": "/about"
+      }
+    ],
+    "cta": {
+      "label": "Contacto",
+      "href": "/#contact"
+    }
+  },
+  "chapters": [
+    {
+      "eyebrow": "Studio 001",
+      "title": [
+        "Cromo",
+        "líquido"
+      ],
+      "body": "Un objeto. Luz diseñada.",
+      "cta": "Explorar",
+      "href": "#craft"
+    },
+    {
+      "eyebrow": "01 / Oficio",
+      "title": [
+        "Moldeado por",
+        "el reflejo"
+      ],
+      "body": "Cada superficie es un espejo que recuerda la sala."
+    },
+    {
+      "eyebrow": "02 / Detalle",
+      "title": [
+        "Más cerca",
+        "que la vista"
+      ],
+      "body": "Bordes iridiscentes. Un pulso azul hielo en el núcleo."
+    },
+    {
+      "eyebrow": "03 / Acabado",
+      "title": [
+        "Hazlo",
+        "tuyo"
+      ],
+      "body": "Edición limitada. Metal cálido, luz fría.",
+      "cta": "Escríbenos",
+      "href": "#contact"
+    }
+  ],
+  "marquee": [
+    "Líquido",
+    "Cromo",
+    "Luz diseñada",
+    "Edición limitada"
+  ],
+  "features": {
+    "eyebrow": "Capacidades",
+    "title": "Hecho para tocarse",
+    "items": [
+      {
+        "title": "Reflejos en tiempo real",
+        "body": "Cada píxel se ilumina en vivo, así el objeto responde a tu puntero y a la página.",
+        "wide": true
+      },
+      {
+        "title": "Historia con scroll",
+        "body": "Pose, material y cámara se mueven juntos mientras lees."
+      },
+      {
+        "title": "Ligero en cualquier dispositivo",
+        "body": "La calidad se adapta para mantenerlo fluido, con una imagen fija de respaldo."
+      },
+      {
+        "title": "Listo para publicar",
+        "body": "Accesible, usable con teclado y probado en escritorio y móvil.",
+        "wide": true
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": 60,
+      "suffix": "fps",
+      "label": "Objetivo en un portátil medio"
+    },
+    {
+      "value": 3,
+      "suffix": "MB",
+      "label": "Presupuesto del modelo"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "Capítulos"
+    }
+  ],
+  "testimonial": {
+    "quote": "Se sintió menos como un sitio web y más como sostener el producto.",
+    "name": "Alex Morgan",
+    "role": "Directora creativa"
+  },
+  "contact": {
+    "title": "Empieza un proyecto",
+    "copy": {
+      "eyebrow": "Contacto",
+      "name": "Nombre",
+      "email": "Correo",
+      "message": "¿Qué estás construyendo?",
+      "send": "Enviar mensaje",
+      "sending": "Enviando...",
+      "sent": "Gracias. Te responderemos pronto.",
+      "invalid": "Completa todos los campos con un correo válido.",
+      "error": "No se pudo enviar. Inténtalo de nuevo o escríbenos directamente."
+    }
+  },
+  "footer": {
+    "brand": "STUDIO",
+    "links": [
+      {
+        "label": "Oficio",
+        "href": "/#craft"
+      },
+      {
+        "label": "Trabajo",
+        "href": "/work"
+      },
+      {
+        "label": "Nosotros",
+        "href": "/about"
+      },
+      {
+        "label": "Contacto",
+        "href": "/#contact"
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Trabajo seleccionado",
+    "title": [
+      "Cosas que",
+      "hemos hecho"
+    ],
+    "intro": "Tres objetos, tres acabados.",
+    "back": "Todo el trabajo",
+    "projects": [
+      {
+        "slug": "orbit",
+        "tag": "Product",
+        "title": "Orbit",
+        "summary": "A chrome desk object.",
+        "body": [
+          "Replace this with the real story of the project: the brief, the approach, the result.",
+          "Two or three short paragraphs are enough."
+        ]
+      },
+      {
+        "slug": "halo",
+        "tag": "Identity",
+        "title": "Halo",
+        "summary": "A glass brand mark.",
+        "body": [
+          "Replace this with the real story of the project.",
+          "Keep it specific."
+        ]
+      },
+      {
+        "slug": "tide",
+        "tag": "Campaign",
+        "title": "Tide",
+        "summary": "A liquid launch film.",
+        "body": [
+          "Replace this with the real story of the project.",
+          "Keep it specific."
+        ]
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "Nosotros",
+    "title": [
+      "Estudio pequeño,",
+      "enfoque preciso"
+    ],
+    "body": [
+      "Replace with who you are and why you do this.",
+      "One honest paragraph beats three vague ones."
+    ]
+  },
+  "notFound": {
+    "title": [
+      "Perdido en",
+      "el espacio"
+    ],
+    "body": "Esa página no existe.",
+    "cta": "Volver al inicio"
+  },
+  "process": {
+    "eyebrow": "Proceso",
+    "title": "Cómo funciona",
+    "items": [
+      {
+        "title": "Brief",
+        "body": "Acordamos la historia, el objeto y el ambiente antes de escribir código."
+      },
+      {
+        "title": "Modelo",
+        "body": "Un modelo real, optimizado a pocos megabytes."
+      },
+      {
+        "title": "Coreografía",
+        "body": "Cámara, pose y material se mueven juntos, capítulo a capítulo."
+      },
+      {
+        "title": "Publicar",
+        "body": "Prerenderizado, accesible, medido y probado en dispositivos reales."
+      }
+    ]
+  }
+}

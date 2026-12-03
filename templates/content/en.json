@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "Studio | Liquid chrome objects",
+    "description": "One object, engineered light. A scroll-driven 3D showcase."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "tilt": "Tilt"
+  },
+  "nav": {
+    "brand": "STUDIO",
+    "links": [
+      {
+        "label": "Craft",
+        "href": "/#craft"
+      },
+      {
+        "label": "Work",
+        "href": "/work"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      }
+    ],
+    "cta": {
+      "label": "Contact",
+      "href": "/#contact"
+    }
+  },
+  "chapters": [
+    {
+      "eyebrow": "Studio 001",
+      "title": [
+        "Liquid",
+        "Chrome"
+      ],
+      "body": "One object. Engineered light.",
+      "cta": "Explore",
+      "href": "#craft"
+    },
+    {
+      "eyebrow": "01 / Craft",
+      "title": [
+        "Shaped by",
+        "reflection"
+      ],
+      "body": "Every surface is a mirror that remembers the room."
+    },
+    {
+      "eyebrow": "02 / Detail",
+      "title": [
+        "Closer",
+        "than eyes"
+      ],
+      "body": "Iridescent edges. A cool ice-blue pulse at the core."
+    },
+    {
+      "eyebrow": "03 / Finish",
+      "title": [
+        "Own the",
+        "moment"
+      ],
+      "body": "Limited run. Warm metal, cool light.",
+      "cta": "Get in touch",
+      "href": "#contact"
+    }
+  ],
+  "marquee": [
+    "Liquid",
+    "Chrome",
+    "Engineered light",
+    "Limited run"
+  ],
+  "features": {
+    "eyebrow": "Capabilities",
+    "title": "Built to be touched",
+    "items": [
+      {
+        "title": "Real-time reflections",
+        "body": "Every pixel is lit live, so the object answers to your pointer and the page.",
+        "wide": true
+      },
+      {
+        "title": "Scroll-driven story",
+        "body": "Pose, material and camera move together as you read."
+      },
+      {
+        "title": "Light on any device",
+        "body": "Adaptive quality keeps it smooth, with a still poster as a safety net."
+      },
+      {
+        "title": "Made to ship",
+        "body": "Accessible, keyboard friendly, and tested on desktop and mobile.",
+        "wide": true
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": 60,
+      "suffix": "fps",
+      "label": "Target on a mid-range laptop"
+    },
+    {
+      "value": 3,
+      "suffix": "MB",
+      "label": "Hero model budget"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "Story chapters"
+    }
+  ],
+  "testimonial": {
+    "quote": "It felt less like a website and more like holding the product.",
+    "name": "Alex Morgan",
+    "role": "Creative Director"
+  },
+  "contact": {
+    "title": "Start a project",
+    "copy": {
+      "eyebrow": "Contact",
+      "name": "Name",
+      "email": "Email",
+      "message": "What are you building?",
+      "send": "Send message",
+      "sending": "Sending...",
+      "sent": "Thanks. We will be in touch.",
+      "invalid": "Please fill in every field with a valid email.",
+      "error": "Could not send. Please try again or email us directly."
+    }
+  },
+  "footer": {
+    "brand": "STUDIO",
+    "links": [
+      {
+        "label": "Craft",
+        "href": "/#craft"
+      },
+      {
+        "label": "Work",
+        "href": "/work"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/#contact"
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "title": [
+      "Things we",
+      "have made"
+    ],
+    "intro": "Three objects, three finishes.",
+    "back": "All work",
+    "projects": [
+      {
+        "slug": "orbit",
+        "tag": "Product",
+        "title": "Orbit",
+        "summary": "A chrome desk object.",
+        "body": [
+          "Replace this with the real story of the project: the brief, the approach, the result.",
+          "Two or three short paragraphs are enough."
+        ]
+      },
+      {
+        "slug": "halo",
+        "tag": "Identity",
+        "title": "Halo",
+        "summary": "A glass brand mark.",
+        "body": [
+          "Replace this with the real story of the project.",
+          "Keep it specific."
+        ]
+      },
+      {
+        "slug": "tide",
+        "tag": "Campaign",
+        "title": "Tide",
+        "summary": "A liquid launch film.",
+        "body": [
+          "Replace this with the real story of the project.",
+          "Keep it specific."
+        ]
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": [
+      "Small studio,",
+      "sharp focus"
+    ],
+    "body": [
+      "Replace with who you are and why you do this.",
+      "One honest paragraph beats three vague ones."
+    ]
+  },
+  "notFound": {
+    "title": [
+      "Lost in",
+      "space"
+    ],
+    "body": "That page does not exist.",
+    "cta": "Back home"
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "How it works",
+    "items": [
+      {
+        "title": "Brief",
+        "body": "We agree the story, the object and the mood before any code."
+      },
+      {
+        "title": "Model",
+        "body": "A real hero model, optimized to a few megabytes."
+      },
+      {
+        "title": "Choreograph",
+        "body": "Camera, pose and material move together, chapter by chapter."
+      },
+      {
+        "title": "Ship",
+        "body": "Prerendered, accessible, measured, and tested on real devices."
+      }
+    ]
+  }
+}
