@@ -54,7 +54,7 @@ This skill is plain markdown plus copy-pasteable JSX, so it works anywhere:
 ├── references/           # SceneShell, SceneRig, presets.js, ScrollStory, ScrollCamera,
 │                         # InteractiveMesh, ParticleField, Loader, input.js, Sound.js
 ├── recipes/              # ParticleMorph, ExplodeGroup, LiquidImage, GalleryRing, BackdropText,
-│                         # AuroraBackdrop, InstancedShapes, PhysicsPlayground, VideoPlane,
+│                         # AuroraBackdrop, InstancedShapes, optional/PhysicsPlayground, VideoPlane,
 │                         # Extruded3DText, CameraAuthor, Cursor
 ├── ui/                   # Nav, SplitText, Marquee, Sections, Chapters, HorizontalScroll, Seo,
 │                         # Transition, i18n, SoundToggle, TiltToggle

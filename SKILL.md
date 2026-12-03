@@ -24,7 +24,7 @@ Follow in order. Do not skip steps 1 and 8; they are what separate a polished si
 1. **Brief.** Read `DIRECTION.md`. Fill the brief (subject, audience, one-line promise, mood, 4 to 6 chapters, CTA) before writing code. If the user gave almost nothing, make the choices yourself, state them in two lines, and proceed.
 2. **Optional reference study.** If the user names or links reference sites, follow `STUDY_REFERENCE.md` (techniques only, never copy a site).
 3. **Scaffold.** Vite + React + Tailwind via `@tailwindcss/vite`. Install the packages above. Copy `templates/index.css` to `src/index.css` and `templates/index.html` + `favicon.svg` to the project root/public (edit title, description, OG).
-4. **Copy the kit.** `references/*` to `src/components/3d/`, `recipes/*` to `src/components/3d/recipes/` (`RecipeLab.jsx` lazy-imports every recipe, so the build fails with "failed to resolve @react-three/rapier" unless you `npm i @react-three/rapier` or delete the `physics` entries from `RecipeLab.jsx` and `PhysicsPlayground.jsx`; same for `opentype.js` only if you run `font-to-typeface.mjs`), `ui/*` to `src/components/ui/`, `templates/content/*.json` to `src/content/`, `templates/main.jsx` to `src/main.jsx`, `assets/fonts/` to `public/fonts/` (only for 3D text). Start from a template, never from a blank scene:
+4. **Copy the kit.** `references/*` to `src/components/3d/`, `recipes/*.jsx` to `src/components/3d/recipes/` (physics is optional: only if used, `npm i @react-three/rapier` and copy `recipes/optional/` to `src/components/3d/recipes/optional/`; without them the build still passes), `ui/*` to `src/components/ui/`, `templates/content/*.json` to `src/content/`, `templates/main.jsx` to `src/main.jsx`, `assets/fonts/` to `public/fonts/` (only for 3D text). Start from a template, never from a blank scene:
    - Full one-page site: `templates/FullPage.jsx` (loader, cursor, nav, scroll story, marquee, features, horizontal process, stats, testimonial, working form, footer, sound, language switch).
    - Several pages (work, case studies, about, 404) over one persistent canvas with page transitions: `templates/MultiPage.jsx` (render it in `main.jsx`; needs `react-router-dom`).
    - Single hero / minimal story: `templates/App.jsx`.
@@ -66,7 +66,7 @@ Self-contained effects reading the shared `story` state (`<ScrollStory />` must 
 | `BackdropText.jsx` | giant type behind the object (`transparent` rig) | one-word brand statements |
 | `AuroraBackdrop.jsx` | drifting preset-coloured shader field behind the scene | any hero that feels empty; neon, glass |
 | `InstancedShapes.jsx` | ~56 instanced floating shapes with pointer parallax | depth and scale around the hero |
-| `PhysicsPlayground.jsx` | rigid-body shapes pile up, scatter from the pointer, burst on tap | playful brands, one section (heavy: lazy-load) |
+| `optional/PhysicsPlayground.jsx` | rigid-body shapes pile up, scatter from the pointer, burst on tap | playful brands, one section (heavy: lazy-load) |
 | `VideoPlane.jsx` | video texture that leans with the pointer | showreel, product loop |
 | `Extruded3DText.jsx` | bevelled 3D type in the preset material | one-word brand statement |
 | `Cursor.jsx` | custom cursor, hover labels, `useMagnetic` | every fine-pointer site (in the templates already) |

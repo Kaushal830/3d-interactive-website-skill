@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Physics, RigidBody, CuboidCollider } from '@react-three/rapier'
 import * as THREE from 'three'
-import { DEFAULT_PRESET } from '../presets'
-import { input } from '../input'
+import { DEFAULT_PRESET } from '../../presets'
+import { input } from '../../input'
 
 /**
  * PhysicsPlayground: shapes fall, pile up and scatter away from the pointer;

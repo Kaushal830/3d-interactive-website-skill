@@ -11,7 +11,12 @@ import BackdropText from './components/3d/recipes/BackdropText'
 import Cursor from './components/3d/recipes/Cursor'
 import AuroraBackdrop from './components/3d/recipes/AuroraBackdrop'
 import InstancedShapes from './components/3d/recipes/InstancedShapes'
-const PhysicsPlayground = lazy(() => import('./components/3d/recipes/PhysicsPlayground')) // pulls in Rapier (WASM): load only when used
+// Physics is optional: it needs `npm i @react-three/rapier` and the file copied from recipes/optional/.
+// import.meta.glob finds nothing when the file is absent, so the build still passes without it.
+const physicsLoaders = import.meta.glob('./components/3d/recipes/optional/PhysicsPlayground.jsx')
+const PhysicsPlayground = physicsLoaders['./components/3d/recipes/optional/PhysicsPlayground.jsx']
+  ? lazy(physicsLoaders['./components/3d/recipes/optional/PhysicsPlayground.jsx'])
+  : null
 import VideoPlane from './components/3d/recipes/VideoPlane'
 import Extruded3DText from './components/3d/recipes/Extruded3DText'
 
@@ -60,7 +65,9 @@ function Scene() {
       {recipe === 'liquid' && <LiquidImage texture={tex} size={[4.4, 2.75]} position={[1.4, 0, 0]} />}
       {recipe === 'gallery' && <GalleryRing />}
       {recipe === 'text' && <InteractiveMesh preset={preset} />}
-      {recipe === 'physics' && <Suspense fallback={null}><PhysicsPlayground preset={preset} /></Suspense>}
+      {recipe === 'physics' && (PhysicsPlayground
+        ? <Suspense fallback={null}><PhysicsPlayground preset={preset} /></Suspense>
+        : null)}
       {recipe === 'video' && <VideoPlane src={new URLSearchParams(window.location.search).get('src') || undefined} position={[1.2, 0, 0]} />}
       {recipe === 'text3d' && <Extruded3DText preset={preset} text="ORBIT" position={[1.1, 0, 0]} />}
       {recipe === 'atmosphere' && (

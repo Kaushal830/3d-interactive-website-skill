@@ -49,7 +49,7 @@ Synthesized with WebAudio: no audio files, nothing to license or load.
 | File | What | Notes |
 | --- | --- | --- |
 | `ui/HorizontalScroll.jsx` | pinned section that slides sideways | native snap scroller on phones and reduced motion |
-| `recipes/PhysicsPlayground.jsx` | rigid-body shapes, pointer scatter, tap burst | `npm i @react-three/rapier`; adds about 830 KB gzip, so lazy-load it (RecipeLab does) and use it once |
+| `recipes/optional/PhysicsPlayground.jsx` | rigid-body shapes, pointer scatter, tap burst | `npm i @react-three/rapier`; adds about 830 KB gzip, so lazy-load it (RecipeLab does) and use it once |
 | `recipes/VideoPlane.jsx` | video texture that leans with the pointer | muted, playsInline, gradient fallback if the file fails |
 | `recipes/Extruded3DText.jsx` | bevelled 3D type in the preset material | needs `public/fonts/` from `assets/fonts/` (Inter Bold, OFL, ASCII); brand font via `scripts/font-to-typeface.mjs` |
 | `recipes/CameraAuthor.jsx` | orbit the camera by eye, copy JSON into `CHAPTERS` | dev only; open any page with `?author` |
