@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "HALO One | Wireless headphones (concept demo)",
+    "description": "HALO One is a fictional pair of wireless headphones, built as a demo of the 3d-interactive-website skill: scroll-driven 3D, no templates."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "tilt": "Tilt"
+  },
+  "nav": {
+    "brand": "HALO",
+    "links": [
+      {
+        "label": "Craft",
+        "href": "/#craft"
+      },
+      {
+        "label": "Process",
+        "href": "/#process"
+      },
+      {
+        "label": "Build yours",
+        "href": "/#build"
+      }
+    ],
+    "cta": {
+      "label": "Get the skill",
+      "href": "/#build"
+    }
+  },
+  "chapters": [
+    {
+      "eyebrow": "HALO One",
+      "title": [
+        "Hear it",
+        "whole"
+      ],
+      "body": "Wireless over-ear headphones. Forty hours, zero fuss.",
+      "cta": "Explore",
+      "href": "#craft"
+    },
+    {
+      "eyebrow": "01 / Sound",
+      "title": [
+        "Tuned by",
+        "hand"
+      ],
+      "body": "A 40 mm driver and a sealed cup, voiced until nothing is added and nothing is lost."
+    },
+    {
+      "eyebrow": "02 / Touch",
+      "title": [
+        "One ring,",
+        "one gesture"
+      ],
+      "body": "Tap the ice-blue ring to pause. Slide to turn it up. That is the whole interface."
+    },
+    {
+      "eyebrow": "03 / Finish",
+      "title": [
+        "Made to be",
+        "worn daily"
+      ],
+      "body": "Champagne-gold rails, soft-touch shell, a cushion that stays cool.",
+      "cta": "See how this site was built",
+      "href": "#build"
+    }
+  ],
+  "marquee": [
+    "Wireless",
+    "Forty hours",
+    "Soft-touch shell",
+    "Champagne rails",
+    "Concept demo"
+  ],
+  "features": {
+    "eyebrow": "Craft",
+    "title": "Built around the ear",
+    "items": [
+      {
+        "title": "40 mm drivers",
+        "body": "Wide, flat response with a tight low end. Voiced by ear, then measured.",
+        "wide": true
+      },
+      {
+        "title": "Adaptive noise control",
+        "body": "Hear the room when you want, lose it when you don't."
+      },
+      {
+        "title": "Forty hours",
+        "body": "A full week of commutes on one charge."
+      },
+      {
+        "title": "Folds flat",
+        "body": "Slim yokes and a hinged band that fits a jacket pocket.",
+        "wide": true
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": 40,
+      "suffix": "h",
+      "label": "Battery life"
+    },
+    {
+      "value": 40,
+      "suffix": "mm",
+      "label": "Driver size"
+    },
+    {
+      "value": 254,
+      "suffix": "g",
+      "label": "Weight"
+    }
+  ],
+  "footer": {
+    "brand": "HALO",
+    "links": [
+      {
+        "label": "Craft",
+        "href": "/#craft"
+      },
+      {
+        "label": "Process",
+        "href": "/#process"
+      },
+      {
+        "label": "Build yours",
+        "href": "/#build"
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "From sketch to shell",
+    "items": [
+      {
+        "title": "Sketch",
+        "body": "Hundreds of silhouettes until the band and cups felt like one shape."
+      },
+      {
+        "title": "Sculpt",
+        "body": "Every curve modelled by hand, then tested for how it sits on a head."
+      },
+      {
+        "title": "Tune",
+        "body": "The drivers are voiced by ear in a quiet room, not by a preset."
+      },
+      {
+        "title": "Finish",
+        "body": "Soft-touch coat, brushed metal, and a ring of light for the one control."
+      }
+    ]
+  },
+  "build": {
+    "eyebrow": "This page",
+    "title": "Build a site like this",
+    "body": [
+      "HALO is a fictional product. This page is a demo of an open-source skill for coding agents. One prompt, a real 3D model, scroll story, sound, SEO and a performance check.",
+      "The headphone model on this page was generated in code and optimised to 0.5 MB with the skill's own script."
+    ],
+    "cta": "Get the skill on GitHub",
+    "href": "https://github.com/Kaushal830/3d-interactive-website-skill"
+  }
+}

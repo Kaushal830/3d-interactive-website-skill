@@ -1,0 +1,3 @@
+inter-bold.typeface.json is a glyph-outline conversion of Inter Bold (Latin subset)
+by Rasmus Andersson, licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org). The OFL permits embedding and conversion; keep this notice.

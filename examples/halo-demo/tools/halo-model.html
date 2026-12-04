@@ -1,0 +1,77 @@
+<!doctype html><html><body><script type="module">
+import * as THREE from 'three'
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
+const root = new THREE.Group(); root.name = 'HaloOne'
+const M = (o) => new THREE.MeshPhysicalMaterial(o)
+const shell = M({ color: '#16181d', roughness: 0.42, metalness: 0.15, clearcoat: 0.6, clearcoatRoughness: 0.35 })
+const gold  = M({ color: '#d4b27a', roughness: 0.22, metalness: 1.0 })
+const steel = M({ color: '#9aa3ad', roughness: 0.28, metalness: 1.0 })
+const pad   = M({ color: '#0e0f12', roughness: 0.85, metalness: 0.0, sheen: 1, sheenRoughness: 0.6, sheenColor: new THREE.Color('#3a3f4a') })
+const band  = M({ color: '#1b1d22', roughness: 0.6, metalness: 0.05, clearcoat: 0.25 })
+const led   = M({ color: '#7fd6ff', emissive: '#4fc3ff', emissiveIntensity: 2.2, roughness: 0.3 })
+led.name = 'led'
+const mesh = (g, m, p = [0,0,0], r = [0,0,0], s = [1,1,1], n='') => { const o = new THREE.Mesh(g, m); o.position.set(...p); o.rotation.set(...r); o.scale.set(...s); o.name=n; return o }
+
+// headband: flat arch, extruded with bevel
+const arch = new THREE.Shape()
+const rx1 = 1.16, ry1 = 1.42, rx2 = 1.03, ry2 = 1.29
+arch.absellipse(0, 0, rx1, ry1, 0, Math.PI, false)
+arch.lineTo(-rx2, 0)
+arch.absellipse(0, 0, rx2, ry2, Math.PI, 0, true)
+arch.closePath()
+const bandGeo = new THREE.ExtrudeGeometry(arch, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 8, curveSegments: 96 })
+bandGeo.translate(0, 0, -0.15)
+const bandMesh = mesh(bandGeo, band, [0, 0.12, 0], [0,0,0], [1,1,1], 'headband'); root.add(bandMesh)
+// inner cushion strip under the band top
+const padGeo = new THREE.ExtrudeGeometry((() => { const s = new THREE.Shape(); s.absellipse(0,0,0.99,1.25,Math.PI*0.28,Math.PI*0.72,false); s.absellipse(0,0,0.9,1.15,Math.PI*0.72,Math.PI*0.28,true); s.closePath(); return s })(), { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 8, curveSegments: 64 })
+padGeo.translate(0,0,-0.11)
+root.add(mesh(padGeo, pad, [0, 0.12, 0], [0,0,0], [1,1,1], 'headband_pad'))
+// brushed slider rails on top of the band
+const railCurve = new THREE.EllipseCurve(0, 0, 1.095, 1.355, Math.PI*0.12, Math.PI*0.88, false)
+const pts = railCurve.getPoints(80).map(p => new THREE.Vector3(p.x, p.y, 0.205))
+root.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.018, 12), gold, [0,0.12,0],[0,0,0],[1,1,1],'rail_front'))
+root.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(v=>new THREE.Vector3(v.x,v.y,-0.205))), 120, 0.018, 12), gold, [0,0.12,0],[0,0,0],[1,1,1],'rail_back'))
+
+function cup(side) {
+  const g = new THREE.Group(); g.name = 'cup_' + (side > 0 ? 'R' : 'L')
+  // shell profile (lathe around Y, then rotated to face outward along X)
+  const prof = []
+  const R = 0.64, D = 0.34
+  for (let i = 0; i <= 24; i++) { const t = i / 24; const a = t * Math.PI / 2; prof.push(new THREE.Vector2(Math.sin(a) * R, -Math.cos(a) * D * 0.55 + D * 0.55 )) }
+  const shellGeo = new THREE.LatheGeometry(prof.map(p => new THREE.Vector2(R - p.x + 0.0001, p.y)), 96)
+  const shellM = mesh(new THREE.CylinderGeometry(R, R * 0.96, D, 96, 1), shell, [0,0,0], [0,0,0], [1,1,1], 'shell')
+  // rounded outer cap: scaled sphere slice
+  const cap = mesh(new THREE.SphereGeometry(R, 96, 48, 0, Math.PI*2, 0, Math.PI/2), shell, [0, D/2, 0], [0,0,0], [1, 0.28, 1], 'cap')
+  g.add(shellM, cap)
+  // gold ring
+  g.add(mesh(new THREE.TorusGeometry(R * 0.99, 0.028, 24, 128), gold, [0, D/2 - 0.005, 0], [Math.PI/2,0,0],[1,1,1],'ring'))
+  // led ring on cap
+  g.add(mesh(new THREE.TorusGeometry(R * 0.48, 0.014, 16, 96), led, [0, D/2 + 0.162, 0], [Math.PI/2,0,0],[1,1,1],'led'))
+  // touch disc
+  g.add(mesh(new THREE.CylinderGeometry(R*0.38, R*0.38, 0.014, 64), steel, [0, D/2 + 0.172, 0], [0,0,0],[1,1,1],'touch'))
+  // cushion
+  g.add(mesh(new THREE.TorusGeometry(R * 0.78, 0.17, 32, 128), pad, [0, -D/2 - 0.06, 0], [Math.PI/2,0,0],[1,1,0.8],'cushion'))
+  // orient: Y axis -> X axis outward
+  g.rotation.z = -side * Math.PI / 2
+  g.position.set(side * 1.12, -0.12, 0)
+  // slight tilt
+  const outer = new THREE.Group(); outer.add(g); outer.rotation.z = side * 0.0; return outer
+}
+root.add(cup(1)); root.add(cup(-1))
+// yokes: fork arms
+for (const s of [1,-1]) {
+  const yokeCurve = new THREE.CatmullRomCurve3([ new THREE.Vector3(s*1.095, 0.12, 0), new THREE.Vector3(s*1.12, -0.05, 0.0), new THREE.Vector3(s*1.12, -0.12, 0.0) ])
+  root.add(mesh(new THREE.TubeGeometry(yokeCurve, 20, 0.05, 16), gold, [0,0,0],[0,0,0],[1,1,1],'yoke'))
+  root.add(mesh(new THREE.SphereGeometry(0.075, 32, 16), gold, [s*1.1, -0.12, 0], [0,0,0],[1,1,1],'pivot'))
+}
+// cable port nub
+root.add(mesh(new THREE.CylinderGeometry(0.03,0.03,0.05,24), steel, [-1.12 + 0.0, -0.66, 0.2], [Math.PI/2,0,0],[1,1,1],'port'))
+window.__root = root
+window.exportGLB = () => new Promise((res) => new GLTFExporter().parse(root, (buf) => { const b = new Uint8Array(buf); let s=''; for (let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); res(btoa(s)) }, (e)=>res('ERR '+e), { binary: true }))
+// preview scene
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#222'); sc.add(root)
+sc.add(new THREE.HemisphereLight('#ffffff','#445', 1.2)); const dl = new THREE.DirectionalLight('#fff', 3); dl.position.set(3,4,5); sc.add(dl)
+const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 50); cam.position.set(4.2, 0.8, 4.6); cam.lookAt(0,0,0)
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(900, 900); document.body.appendChild(r.domElement)
+r.render(sc, cam); window.__ready = true
+</script></body></html>

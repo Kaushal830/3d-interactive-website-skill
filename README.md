@@ -1,43 +1,62 @@
-# 3D-Interactive — Award-Winning 3D Website Skill
+# 3d-interactive-website-skill
 
-A Claude Code skill (that also works in any AI coding agent) which forces the agent to build cinema-grade 3D interactive websites — studio lighting, liquid chrome, scroll-driven cameras and GLSL particles — instead of generic low-poly demos.
+An agent skill that makes your coding agent build **cinema-grade 3D websites**: React Three Fiber, scroll-driven camera, studio lighting, particles, sound, page transitions, a working contact form, prerendered SEO, and a performance check. Not a prompt alone: it ships tested components, templates and scripts the agent copies and runs.
 
-**Stack enforced:** Vite + React + Tailwind CSS + `@react-three/fiber` + `@react-three/drei` + `@react-three/postprocessing` + `gsap` + `lenis`
+<p align="center">
+  <a href="https://kaushal830.github.io/3d-interactive-website-skill/"><img src="media/halo-demo.gif" alt="HALO One demo site built with this skill: desktop and phone scroll-through" width="760"></a>
+</p>
 
-## Install in 3 steps
+<p align="center">
+  <b><a href="https://kaushal830.github.io/3d-interactive-website-skill/">Live demo</a></b> ·
+  <a href="media/halo-demo.mp4">Full-quality video</a> ·
+  <a href="examples/halo-demo">Demo source</a>
+</p>
 
-### 1. Clone it into your skills folder
+> **The demo above is the skill's output.** HALO is a fictional product. The headphone model was generated in code (see [`examples/halo-demo/tools`](examples/halo-demo/tools)) and optimised to 0.5 MB with the skill's own script. Verified with the skill's `verify.py` and `perf.py`: 50 draw calls, 298k triangles, 967 KB transferred, 0 console errors (headless software GL).
+
+## Install
+
+**Claude Code**
 
 ```bash
-git clone <this-repo-url> ~/.claude/skills/3d-interactive-website
+git clone https://github.com/Kaushal830/3d-interactive-website-skill ~/.claude/skills/3d-interactive-website
+cd my-project && claude
+# then: "Use the 3d-interactive-website skill. Build a site for <your brand>."
 ```
 
-No build step. The folder must contain `SKILL.md` at its root.
-
-### 2. Open your project in Claude Code
+**Cursor**
 
 ```bash
-cd your-project
-claude
+git clone https://github.com/Kaushal830/3d-interactive-website-skill .skills/3d-interactive-website
+echo "For any 3D website task, read .skills/3d-interactive-website/SKILL.md first and follow its workflow." >> AGENTS.md
+# then ask the agent to build your site
 ```
 
-### 3. Trigger it with one prompt
+**Codex**
 
-```text
-Use the 3d-interactive skill. Build a dark luxury landing page for a
-premium watch brand with the chrome hero sculpture, scroll camera and
-particle field.
+```bash
+git clone https://github.com/Kaushal830/3d-interactive-website-skill .skills/3d-interactive-website
+echo "For any 3D website task, read .skills/3d-interactive-website/SKILL.md first and follow its workflow." >> AGENTS.md
+codex "Build a 3D landing page for <your brand>"
 ```
 
-Claude Code copies the reference components from `references/`, drops `assets/hero-sculpture.glb` into `public/assets/`, and builds on the `SceneRig` lighting setup instead of inventing a scene from scratch.
+Tested end to end with Claude Code's skill loader. The Cursor and Codex lines use the `AGENTS.md` convention and have not been run in those tools. Any agent that can read files works the same way (Windsurf, Gemini CLI, Copilot: point it at `SKILL.md`).
 
-## Use it in other coding agents
+## What you get
 
-This skill is plain markdown plus copy-pasteable JSX, so it works anywhere:
+| | |
+|---|---|
+| **Scene** | 5 style presets, offline studio lighting, scroll-driven camera and object story, GLSL particles, bloom |
+| **Phones** | swipe-to-spin, tap pulse, optional device tilt, native snap scroller instead of pinned scroll |
+| **Site features** | multi-page with curtain transitions, sound (off by default), i18n, contact form (endpoint, mailto or honest "not connected"), prerendered SEO + sitemap |
+| **Recipes** | morph, explode, liquid image, gallery ring, 3D text, video plane, physics (optional), camera authoring panel |
+| **Checks** | `verify.py` (desktop, mobile, reduced motion, no-WebGL), `perf.py` (draw calls, triangles, transfer budget), `QUALITY_BAR.md` score |
 
-- **Codex / Gemini CLI:** copy the folder into your project and point `AGENTS.md` at `SKILL.md` ("Follow ./3d-interactive/SKILL.md for all 3D work").
-- **Cursor / Windsurf:** add `SKILL.md` as a project rule, and keep `references/` in the repo so the agent can copy from it.
-- **Copilot / any chat agent:** paste `SKILL.md` as instructions and attach the `references/` files it asks for.
+## Limits, stated plainly
+
+- Verified in headless Chromium with software WebGL: no real GPU, finger touch, tilt sensor or speakers. Check on a real phone before shipping.
+- The bundled chrome knot is a placeholder. A real hero model decides how good the site looks. `ASSETS.md` explains how to get one.
+- No real contact-form send, CMS or H.264 video playback was tested. The Next.js path is documented, not built.
 
 ## What is inside
 
