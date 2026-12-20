@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Interactive Website Skill — Not a prompt. Tested code.</title>
+<meta name="description" content="An agent skill that ships tested 3D website code: components, templates, a pinned scaffolder and headless verification. Free and MIT.">
+<link rel="canonical" href="https://kaushal830.github.io/3d-interactive-website-skill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3d-interactive-website-skill">
+<meta property="og:title" content="Not a prompt. Tested code.">
+<meta property="og:description" content="Cinema-grade 3D websites from your coding agent — tested components, templates and scripts, verified headless. Free, MIT.">
+<meta property="og:url" content="https://kaushal830.github.io/3d-interactive-website-skill/">
+<meta property="og:image" content="https://kaushal830.github.io/3d-interactive-website-skill/poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Not a prompt. Tested code.">
+<meta name="twitter:description" content="An agent skill for cinema-grade 3D websites. Tested code, not prompt prose. Free, MIT.">
+<meta name="twitter:image" content="https://kaushal830.github.io/3d-interactive-website-skill/poster.webp">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"3d-interactive-website-skill","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://kaushal830.github.io/3d-interactive-website-skill/","codeRepository":"https://github.com/Kaushal830/3d-interactive-website-skill","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#install">Skip to install</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="poster" aria-hidden="true"><div class="poster-ring"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="./" aria-label="3d-interactive-website-skill home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>3d-interactive<em>-website</em></span>
+  </a>
+  <nav aria-label="Page">
+    <a href="#demos">Demos</a>
+    <a href="#why">Why</a>
+    <a href="#inside">Inside</a>
+    <a href="#premium">Premium</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav-cta" href="https://github.com/Kaushal830/3d-interactive-website-skill">GitHub ★</a>
+</header>
+
+<main>
+  <!-- HERO + INSTALL -->
+  <section class="hero" data-chapter="0">
+    <p class="eyebrow reveal">Agent skill · Free · MIT · Works in Claude Code</p>
+    <h1 class="reveal">Not a prompt.<br><span class="chrome-text">Tested code.</span></h1>
+    <p class="lede reveal">Your coding agent builds cinema-grade 3D websites — scroll-driven camera,
+      studio lighting, particles, real site features — from components, templates and scripts
+      that have actually been built and verified. Not prose it has to improvise from.</p>
+
+    <div class="install reveal" id="install">
+      <div class="install-head">
+        <div class="tabs" role="tablist" aria-label="Install for your agent">
+          <button role="tab" aria-selected="true" data-tab="claude" id="tab-claude">Claude Code</button>
+          <button role="tab" aria-selected="false" data-tab="cursor" id="tab-cursor">Cursor</button>
+          <button role="tab" aria-selected="false" data-tab="codex" id="tab-codex">Codex</button>
+        </div>
+        <button class="copy" id="copyBtn" type="button" aria-live="polite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
+      <pre class="install-code" id="installCode" tabindex="0" aria-label="Install commands"></pre>
+      <p class="install-note" id="installNote"></p>
+    </div>
+
+    <ul class="proof reveal" aria-label="Verification summary">
+      <li><strong>0</strong> console errors + warnings*</li>
+      <li><strong>3</strong> live demos, code-generated models</li>
+      <li><strong>MIT</strong> — copy it, sell what you build</li>
+    </ul>
+    <p class="fineprint reveal">*Verified headless: desktop, mobile, reduced-motion and no-WebGL.
+      No real phone or GPU yet — that limit is stated, not hidden. <a href="#honest">The honest numbers ↓</a></p>
+  </section>
+
+  <!-- DEMOS -->
+  <section class="panel" id="demos" data-chapter="1">
+    <p class="eyebrow">Proof, not promises</p>
+    <h2>Three demos. Three art directions.<br>Zero third-party assets.</h2>
+    <p class="section-lede">Every hero model below was generated in code — no stock GLBs, no borrowed
+      HDRIs. Open one, scroll it, then check the source: this is the skill's actual output.</p>
+    <div class="cards">
+      <a class="card card-halo" href="https://kaushal830.github.io/3d-interactive-website-skill/halo/">
+        <div class="card-art" aria-hidden="true"><span class="art-ring"></span><span class="art-dot"></span></div>
+        <h3>HALO One</h3>
+        <p>Headphones. Black and gold, pedestal lighting, a scroll story that orbits the product.</p>
+        <span class="card-link">Open live demo →</span>
+      </a>
+      <a class="card card-ambre" href="https://kaushal830.github.io/3d-interactive-website-skill/ambre/">
+        <div class="card-art" aria-hidden="true"><span class="art-bottle"></span></div>
+        <h3>AMBRE</h3>
+        <p>Perfume. Warm ivory and amber editorial, serif type, a bottle built from primitives.</p>
+        <span class="card-link">Open live demo →</span>
+      </a>
+      <a class="card card-pulse" href="https://kaushal830.github.io/3d-interactive-website-skill/pulse/">
+        <div class="card-art" aria-hidden="true"><span class="art-watch"></span></div>
+        <h3>PULSE</h3>
+        <p>Smartwatch. Graphite and electric cyan, tech pacing, a face that reacts as you scroll.</p>
+        <span class="card-link">Open live demo →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="panel" id="why" data-chapter="2">
+    <p class="eyebrow">Why this is different</p>
+    <h2>Most skills are a paragraph.<br>This one is a codebase.</h2>
+    <div class="grid grid-2">
+      <article class="tile">
+        <h3>Tested code, not prompt prose</h3>
+        <p>Roughly four-fifths of the repo is real components, templates and scripts your agent copies
+          and runs. The writing tells it which pieces to use — it doesn't ask it to reinvent them.</p>
+      </article>
+      <article class="tile">
+        <h3>Verification is built in</h3>
+        <p>A headless checker renders desktop, mobile, reduced-motion and no-WebGL, and fails the run
+          on any console error <em>or warning</em> — deprecations included. Screenshots get inspected, not assumed.</p>
+      </article>
+      <article class="tile">
+        <h3>Pinned versions, on purpose</h3>
+        <p>The 3D stack breaks when versions float. The scaffolder installs exact, clean-room-tested
+          versions, so the first build works instead of becoming a dependency debugging session.</p>
+      </article>
+      <article class="tile">
+        <h3>One-command scaffolder</h3>
+        <p>One command creates the project, wires everything to its correct place and runs the build.
+          Your agent starts from a working site and spends its effort on art direction.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- INSIDE -->
+  <section class="panel" id="inside" data-chapter="3">
+    <p class="eyebrow">What you get</p>
+    <h2>A full kit, not a hero snippet.</h2>
+    <div class="grid grid-3">
+      <article class="tile"><h3>Scene</h3><p>5 style presets, offline studio lighting, scroll-driven camera and object story, GLSL particles, bloom.</p></article>
+      <article class="tile"><h3>Recipes</h3><p>Particle morph, explode view, liquid image, gallery ring, 3D text, video plane, optional physics.</p></article>
+      <article class="tile"><h3>Phones</h3><p>Swipe-to-spin, tap pulse, optional device tilt, native snap scroller instead of pinned scroll.</p></article>
+      <article class="tile"><h3>Site features</h3><p>Multi-page transitions, sound off by default, i18n, a contact form that is honestly wired or honestly labelled.</p></article>
+      <article class="tile"><h3>Templates</h3><p>Full page, multi-page, product landing — copy lives in content files, ready to replace.</p></article>
+      <article class="tile"><h3>Checks</h3><p>Render verification, a performance budget (draw calls, triangles, transfer), and a quality rubric to score against.</p></article>
+    </div>
+  </section>
+
+  <!-- HONEST NUMBERS -->
+  <section class="panel" id="honest" data-chapter="4">
+    <p class="eyebrow">Honest numbers</p>
+    <h2>The weight, stated plainly.</h2>
+    <div class="stats">
+      <div class="stat"><strong>~1.56 MB</strong><span>main JS, full template</span></div>
+      <div class="stat"><strong>~454 KB</strong><span>gzip — a premium hero stack, not a lightweight page</span></div>
+      <div class="stat"><strong>0 / 0</strong><span>console errors / warnings, headless desktop + mobile + reduced-motion + no-WebGL</span></div>
+      <div class="stat"><strong>MIT</strong><span>free forever; the bundled chrome knot is a sample — replace it with your model</span></div>
+    </div>
+    <p class="section-lede">What headless can't prove: real GPU frame rate, finger touch, tilt sensors,
+      speakers. The repo ships a real-phone checklist for exactly that. Anyone who tells you a 3D
+      site is “zero bugs” without touching a phone is selling something.</p>
+  </section>
+
+  <!-- PREMIUM -->
+  <section class="panel premium" id="premium" data-chapter="5">
+    <p class="eyebrow">Coming later, maybe</p>
+    <h2>The free skill stays free.<br>A premium pack is planned.</h2>
+    <p class="section-lede">Artist-grade hero models, vertical templates (portfolio, agency, restaurant,
+      SaaS), more verified presets, re-verified dependency updates and a build-clean guarantee.
+      It doesn't exist yet and no price is set — the waitlist is a GitHub issue, not a fake form.</p>
+    <a class="btn btn-ghost" href="https://github.com/Kaushal830/3d-interactive-website-skill/issues/new?title=Premium+pack+waitlist&amp;body=I%27m+interested+in+the+premium+pack.+My+use+case%3A+">Join the waitlist on GitHub →</a>
+  </section>
+
+  <!-- FAQ -->
+  <section class="panel" id="faq" data-chapter="6">
+    <p class="eyebrow">FAQ</p>
+    <h2>Straight answers.</h2>
+    <div class="faq">
+      <details><summary>Is it really free?</summary>
+        <p>Yes. MIT licence: copy it, modify it, sell sites you build with it. The planned premium pack
+          adds assets and templates; nothing in the free repo is crippled to force an upgrade.</p></details>
+      <details><summary>Which agents does it work with?</summary>
+        <p>Tested end to end with Claude Code's skill loader. Cursor and Codex use the AGENTS.md
+          convention shown above and haven't been run in those tools yet. Any agent that can read
+          files can follow the same instructions.</p></details>
+      <details><summary>Will it guarantee an award-winning site?</summary>
+        <p>No, and be suspicious of anything that promises that. It raises the floor: lit scenes,
+          working scroll stories, verified builds. The ceiling still depends on your model, brand
+          and art direction.</p></details>
+      <details><summary>How heavy are the sites it builds?</summary>
+        <p>About 1.56 MB of main JS (~454 KB gzip) plus your hero model. That's the honest cost of a
+          real-time 3D hero stack. If you need a lightweight landing page, this is the wrong tool.</p></details>
+      <details><summary>What hasn't been tested?</summary>
+        <p>Real phones and GPUs (verification is headless with software rendering), a real email send
+          through the contact handler, a real CMS account, and the documented Next.js path. All of
+          that is listed in the repo, not buried.</p></details>
+      <details><summary>Do I need my own 3D model?</summary>
+        <p>A sample chrome knot is bundled so the first build works, and the demos prove code-generated
+          models can carry a site. But a real hero model decides how good your site looks — the repo
+          explains how to source and optimise one.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" data-chapter="7">
+    <h2>Give your agent<br><span class="chrome-text">tested code.</span></h2>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#install">Install it — free</a>
+      <a class="btn btn-ghost" href="https://github.com/Kaushal830/3d-interactive-website-skill">★ Star on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>3d-interactive-website-skill · MIT · Built with the same standard it ships: verified headless,
+    limits stated plainly.</p>
+  <p><a href="https://github.com/Kaushal830/3d-interactive-website-skill">Repository</a> ·
+     <a href="https://kaushal830.github.io/3d-interactive-website-skill/halo/">HALO</a> ·
+     <a href="https://kaushal830.github.io/3d-interactive-website-skill/ambre/">AMBRE</a> ·
+     <a href="https://kaushal830.github.io/3d-interactive-website-skill/pulse/">PULSE</a></p>
+</footer>
+
+<script src="src/scene.js" defer></script>
+<script src="src/main.js" defer></script>
+</body>
+</html>

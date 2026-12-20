@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaushal830.github.io/3d-interactive-website-skill/sitemap.xml
