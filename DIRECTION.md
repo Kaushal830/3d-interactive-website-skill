@@ -8,7 +8,7 @@ Most weak 3D sites fail on direction, not technique. Spend the first few minutes
 - **Audience and feeling:** who is looking, and what should they feel in the first 3 seconds (calm, awe, speed, trust, play)?
 - **The one thing:** the single object or idea the 3D scene is about. If you cannot name it, the scene will be decoration.
 - **Preset:** pick from the table in SKILL.md. Match the feeling, not your habit.
-- **Hero model:** user file, generated, or placeholder (see ASSETS.md). Say which.
+- **Hero model:** user file, generated, or the bundled sample model (see ASSETS.md). Say which.
 - **Story:** 4 chapters, one line each (below).
 - **Action:** the one thing a visitor should do (buy, book, contact, scroll to work).
 - **Proof:** what makes them believe (numbers, a quote, logos, a demo).

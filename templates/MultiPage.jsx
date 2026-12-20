@@ -70,7 +70,7 @@ function Layout() {
       <Cursor />
       <Nav as={TLink} brand={c.nav.brand} brandHref="/" links={c.nav.links} cta={c.nav.cta} />
       <div className="stage">
-        <SceneShell preset={preset} rig={false} poster="/poster.webp">
+        <SceneShell preset={preset} rig={false} poster="/poster.svg">
           <ScrollStory preset={preset} triggerRef={triggerRef} fixedChapter={chapterFor(loc.pathname)} />
           <AuroraBackdrop preset={preset} />
           <InteractiveMesh preset={preset} />

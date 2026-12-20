@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { story } from './ScrollStory'
@@ -76,8 +76,18 @@ const FRAGMENT_SHADER = /* glsl */ `
 `
 
 export default function ParticleField({ count: countProp = 12000, size = 16, spread = 1.6, preset = DEFAULT_PRESET }) {
-  // Halve the field on narrow screens.
-  const count = typeof window !== 'undefined' && window.innerWidth < 768 ? Math.floor(countProp / 2) : countProp
+  // Halve the field on narrow screens (reactive to resize/rotation).
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const onChange = (e) => setNarrow(e.matches)
+    setNarrow(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  const count = narrow ? Math.floor(countProp / 2) : countProp
   // Presets without particles (clay, pedestal) render nothing.
   const colors = preset.particles || DEFAULT_PRESET.particles
   const points = useRef(null)
@@ -124,7 +134,7 @@ export default function ParticleField({ count: countProp = 12000, size = 16, spr
     })
 
     return { geometry: geo, material: mat }
-  }, [count, size, spread])
+  }, [count, size, spread, colors.deep, colors.crest, colors.hot])
 
   useEffect(() => {
     return () => {

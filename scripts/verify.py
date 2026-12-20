@@ -8,7 +8,7 @@ Serve the production build first (npm run build && npx vite preview --port 4173)
 
 Runs, and fails on problems in:
   desktop 1280x800 and mobile 390x844
-    - no page errors / console errors (known software-GL noise ignored)
+    - no page errors / console errors / console warnings (known software-GL noise ignored)
     - loader curtain gone after the intro
     - every [data-chapter] then every [data-section] is scrolled to and
       screenshotted; frames must not be blank/black/white, and consecutive
@@ -41,11 +41,16 @@ INTRO = 6500 if FAST else 9000
 os.makedirs(OUT, exist_ok=True)
 
 IGNORE = (
-    "GL Driver Message", "GPU stall", "THREE.Clock", "PCFSoftShadowMap",
+    "GL Driver Message", "GPU stall",
     "Download the React DevTools", "scene crashed",  # fallback run logs this on purpose
     "Failed to create WebGL", "WebGL context", "Error creating WebGL",
 )
+# Console warnings fail the run too (deprecations included): a warning today
+# is a breaking change at the next three.js release.
 GL_ARGS = ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+# Optional: point at an existing Chromium instead of Playwright's download.
+EXE = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE") or None
+LAUNCH = {"executable_path": EXE} if EXE else {}
 problems = []
 
 
@@ -63,7 +68,7 @@ def collect(page):
 
 def report_logs(name, logs, strict=True):
     for kind, text in logs:
-        if kind in ("error", "pageerror") and not any(s in text for s in IGNORE):
+        if kind in ("error", "pageerror", "warning") and not any(s in text for s in IGNORE):
             problems.append(f"{name} {kind}: {text[:200]}")
 
 
@@ -158,7 +163,10 @@ def run_reduced_motion(browser):
     page = ctx.new_page()
     logs = collect(page)
     page.goto(URL)
-    page.wait_for_timeout(INTRO)
+    # Reduced motion must skip the loader entirely: content in ~2s, no curtain.
+    page.wait_for_timeout(2500)
+    if page.query_selector("[data-loader]"):
+        problems.append("reduced-motion: loader still on screen (must be skipped)")
     if not page.is_visible("h1"):
         problems.append("reduced-motion: <h1> not visible")
     page.screenshot(path=f"{OUT}/reduced-motion.png")
@@ -167,11 +175,11 @@ def run_reduced_motion(browser):
 
 
 def run_no_webgl(p):
-    b = p.chromium.launch(args=["--disable-gpu", "--disable-webgl", "--disable-3d-apis", "--disable-software-rasterizer"])
+    b = p.chromium.launch(args=["--disable-gpu", "--disable-webgl", "--disable-3d-apis", "--disable-software-rasterizer"], **LAUNCH)
     page = b.new_page(viewport={"width": 1280, "height": 800})
     logs = collect(page)
     page.goto(URL)
-    page.wait_for_timeout(INTRO)
+    page.wait_for_timeout(3000)
     off = page.evaluate("document.documentElement.dataset.webgl")
     page.screenshot(path=f"{OUT}/no-webgl.png")
     if off != "off":
@@ -182,12 +190,17 @@ def run_no_webgl(p):
             problems.append("no-webgl: loader did not lift when WebGL was unavailable")
         if not page.is_visible("h1"):
             problems.append("no-webgl: <h1> not visible in fallback")
+        poster_bg = page.evaluate(
+            "() => [...document.querySelectorAll('div')].some(d => getComputedStyle(d).backgroundImage.includes('poster'))"
+        )
+        if not poster_bg:
+            problems.append("no-webgl: fallback poster image not shown")
     report_logs("no-webgl", logs)
     b.close()
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(args=GL_ARGS)
+    b = p.chromium.launch(args=GL_ARGS, **LAUNCH)
     run_main(b, "desktop", {"width": 1280, "height": 800})
     if not FAST:
         run_main(b, "mobile", {"width": 390, "height": 844})

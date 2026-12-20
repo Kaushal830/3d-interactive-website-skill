@@ -14,8 +14,9 @@ import SceneRig from './SceneRig'
  *     ...scene children
  *   </SceneShell>
  *
- * `poster` is a screenshot of the hero (scripts/verify.py writes one to
- * verify-out/poster.webp). Without it, the fallback is an accent-tinted gradient.
+ * `poster` defaults to the bundled starter poster (/poster.svg, copied by
+ * the scaffolder). Replace it with a real hero screenshot
+ * (scripts/verify.py writes verify-out/poster.webp) before shipping.
  * All other props pass through to SceneRig.
  */
 
@@ -62,7 +63,7 @@ class Boundary extends Component {
   }
 }
 
-export default function SceneShell({ poster, children, ...rigProps }) {
+export default function SceneShell({ poster = '/poster.svg', children, ...rigProps }) {
   const [ok] = useState(webglAvailable)
   const fallback = <Fallback poster={poster} />
   if (!ok) return fallback
