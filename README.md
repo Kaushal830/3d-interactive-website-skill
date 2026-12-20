@@ -55,7 +55,8 @@ Tested end to end with Claude Code's skill loader. The Cursor and Codex lines us
 ## Limits, stated plainly
 
 - Verified in headless Chromium with software WebGL: no real GPU, finger touch, tilt sensor or speakers. Check on a real phone before shipping.
-- The bundled chrome knot is a placeholder. A real hero model decides how good the site looks. `ASSETS.md` explains how to get one.
+- The bundled chrome knot is a sample model — replace with yours. A real hero model decides how good the site looks. `ASSETS.md` explains how to get one.
+- Bundle weight, plainly: the full template builds to about 1.56 MB main JS (about 454 KB gzip) plus your hero model. Premium hero-site stack, not a lightweight landing page. The physics recipe adds about 850 KB gzip, lazy-loaded, only when used.
 - No real contact-form send, CMS or H.264 video playback was tested. The Next.js path is documented, not built.
 
 ## What is inside
@@ -71,7 +72,7 @@ Tested end to end with Claude Code's skill loader. The Cursor and Codex lines us
 ├── SEO.md                # meta, JSON-LD, prerender, sitemap, Next.js notes (untested)
 ├── DEPLOY.md             # shipping checklist, hosting, SPA rewrites, caching
 ├── references/           # SceneShell, SceneRig, presets.js, ScrollStory, ScrollCamera,
-│                         # InteractiveMesh, ParticleField, Loader, input.js, Sound.js
+│                         # InteractiveMesh, ParticleField, Loader, input.js, Sound.js (ScrollCamera = hook only)
 ├── recipes/              # ParticleMorph, ExplodeGroup, LiquidImage, GalleryRing, BackdropText,
 │                         # AuroraBackdrop, InstancedShapes, optional/PhysicsPlayground, VideoPlane,
 │                         # Extruded3DText, CameraAuthor, Cursor
@@ -81,18 +82,28 @@ Tested end to end with Claude Code's skill loader. The Cursor and Codex lines us
 │   │                     # favicon.svg
 │   ├── content/          # en.json, es.json (all page copy)
 │   └── server/           # contact-handler.js (Resend; Workers/Vercel/Netlify/Deno/Bun)
-├── scripts/              # optimize-model.sh, verify.py, perf.py, prerender.py,
+├── scripts/              # create-site.mjs, check-demo-sync.mjs, optimize-model.sh, verify.py,
 │                         # fetch-content.mjs, font-to-typeface.mjs
-└── assets/               # hero-sculpture.glb (placeholder), fonts/inter-bold.typeface.json
+└── assets/               # hero-sculpture.glb (sample model — replace with yours), poster.svg, fonts/
 ```
 
 ## Dependencies the skill installs in your project
 
+One command scaffolds a site with pinned versions and builds it:
+
 ```bash
-npm install three @react-three/fiber @react-three/drei @react-three/postprocessing postprocessing gsap lenis
-npm install react-router-dom            # only for multi-page sites
-npm install @react-three/rapier         # only for the physics recipe
+node scripts/create-site.mjs my-site            # add --physics / --router if needed
+```
+
+Manual installs must use the exact pinned versions (floating three/fiber/drei breaks):
+
+```bash
+npm install three@0.187.0 @react-three/fiber@9.8.2 @react-three/drei@10.7.9 @react-three/postprocessing@3.2.2 postprocessing@6.39.6 gsap@3.15.1 lenis@1.3.32 react@19.3.1 react-dom@19.3.1
+npm install -D vite@8.4.4 @vitejs/plugin-react@6.3.0 tailwindcss@4.3.5 @tailwindcss/vite@4.3.5
+npm install react-router-dom@7.12.0     # only for multi-page sites
+npm install @react-three/rapier@2.2.0   # only for the physics recipe
 npm install -D opentype.js              # only to convert a brand font for 3D text
-npm install -D tailwindcss @tailwindcss/vite   # if Tailwind is not set up yet
 pip install playwright pillow && playwright install chromium   # for scripts/verify.py
 ```
+
+CI (`.github/workflows/ci.yml`) scaffolds a clean-room site, builds it and the HALO demo, and render-checks both headless on every push/PR — console errors and warnings fail.

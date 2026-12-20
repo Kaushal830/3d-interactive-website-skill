@@ -147,7 +147,16 @@ export default function SceneRig({
   rig = true,
   transparent = false,
 }) {
-  const narrow = typeof window !== 'undefined' && window.innerWidth < 768
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const onChange = (e) => setNarrow(e.matches)
+    setNarrow(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
   // Adaptive quality: if frames drop, PerformanceMonitor lowers the pixel ratio.
   const [dpr, setDpr] = useState([1, 2])
   const chroma = useMemo(() => new THREE.Vector2(preset.fx.chroma, preset.fx.chroma), [preset])
@@ -179,7 +188,9 @@ export default function SceneRig({
   return (
     <Canvas
       dpr={dpr}
-      shadows
+      // 'percentage' = PCFShadowMap. Plain `shadows` selects PCFSoftShadowMap,
+      // removed in three 0.187 (it logs a deprecation warning and falls back).
+      shadows="percentage"
       gl={{
         antialias: true,
         alpha: transparent,

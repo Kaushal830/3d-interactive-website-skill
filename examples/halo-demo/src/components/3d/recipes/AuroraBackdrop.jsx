@@ -55,7 +55,13 @@ const FRAG = /* glsl */ `
     float n2 = fbm(p * 2.4 - vec2(t * 0.8, t) + 3.7);
     float blob = smoothstep(0.35, 0.85, n1) * 0.9 + smoothstep(0.5, 0.9, n2) * 0.6;
     vec3 tint = mix(uA, uB, smoothstep(0.2, 0.9, n2 + uScroll * 0.4));
-    vec3 col = mix(uBg, mix(uBg, tint, uLight > 0.5 ? 0.35 : 1.0), blob * uStrength);
+    // Fade the field out at every quad edge so no horizon seam/banding line
+    // can appear where the backdrop meets the page background.
+    float edge = smoothstep(0.0, 0.22, vUv.y) * smoothstep(1.0, 0.78, vUv.y)
+               * smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.86, vUv.x);
+    vec3 col = mix(uBg, mix(uBg, tint, uLight > 0.5 ? 0.35 : 1.0), blob * uStrength * edge);
+    // 1/255 dither breaks up gradient banding on dark screens.
+    col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
   }

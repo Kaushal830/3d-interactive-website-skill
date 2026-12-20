@@ -32,8 +32,8 @@ export default function InstancedShapes({
   preset = DEFAULT_PRESET,
   count = 56,
   geometry = 'icosahedron',
-  spread = [4.6, 10],
-  size = [0.07, 0.22],
+  spread = [5.2, 10.5],
+  size = [0.06, 0.18],
 }) {
   const n = typeof window !== 'undefined' && window.innerWidth < 768 ? Math.floor(count / 2) : count
   const mesh = useRef(null)
@@ -51,23 +51,37 @@ export default function InstancedShapes({
       emissiveIntensity: m.emissiveIntensity * 0.6,
       envMapIntensity: 1.2,
     })
+    // Seeded RNG: same layout every load, so screenshots are reproducible
+    // and a shape can never randomly land on a headline.
+    let seed = 0x9e3779b9
+    const rand = () => {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
     const list = Array.from({ length: n }, () => {
-      // Random direction, kept out of a cone toward the camera so nothing blocks the hero.
-      const u = Math.random() * 2 - 1
-      const th = Math.random() * Math.PI * 2
-      const r = spread[0] + Math.random() * (spread[1] - spread[0])
-      const s = Math.sqrt(1 - u * u)
-      let x = s * Math.cos(th) * r
+      // Random direction on a shell around the hero.
+      const u = rand() * 2 - 1
+      const th = rand() * Math.PI * 2
+      const r = spread[0] + rand() * (spread[1] - spread[0])
+      const sq = Math.sqrt(1 - u * u)
+      let x = sq * Math.cos(th) * r
       const y = u * r * 0.75
-      let z = s * Math.sin(th) * r
+      let z = sq * Math.sin(th) * r
       if (z > 1.5 && Math.abs(x) < 3.2) z = -z // push away from the camera axis
-      x += 0
+      // TEXT ZONE: headlines occupy the central band on both sides across
+      // chapters. Nothing may sit in |x| < 3.6, |y| < 2.4 in front of the
+      // backdrop, or it will overlap type. Push such shapes out sideways.
+      if (Math.abs(x) < 3.6 && Math.abs(y) < 2.4 && z > -3) {
+        x = (x < 0 ? -1 : 1) * (3.6 + rand() * 1.6)
+      }
       return {
         base: new THREE.Vector3(x, y, z),
-        scale: size[0] + Math.random() * (size[1] - size[0]),
-        rot: new THREE.Vector3(Math.random() * 6, Math.random() * 6, Math.random() * 6),
-        spin: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(0.6),
-        phase: Math.random() * Math.PI * 2,
+        scale: size[0] + rand() * (size[1] - size[0]),
+        rot: new THREE.Vector3(rand() * 6, rand() * 6, rand() * 6),
+        spin: new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(0.6),
+        phase: rand() * Math.PI * 2,
         depth: r,
       }
     })

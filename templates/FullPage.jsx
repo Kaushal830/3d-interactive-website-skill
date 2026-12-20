@@ -62,7 +62,7 @@ export default function FullPage() {
       <Nav brand={c.nav.brand} links={anchors(c.nav.links)} cta={{ ...c.nav.cta, href: c.nav.cta.href.slice(1) }} />
 
       <div className="stage">
-        <SceneShell preset={preset} rig={false} poster="/poster.webp">
+        <SceneShell preset={preset} rig={false} poster="/poster.svg">
           <ScrollStory preset={preset} triggerRef={storyRef} author={AUTHOR} />
           <AuroraBackdrop preset={preset} />
           <InteractiveMesh preset={preset} />

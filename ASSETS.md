@@ -1,6 +1,6 @@
 # Getting a hero model
 
-The bundled `assets/hero-sculpture.glb` is a placeholder. Every site that keeps it looks the same, so replace it unless the user wants the chrome knot. A custom model is the biggest quality lever in this skill.
+The bundled `assets/hero-sculpture.glb` is a sample model — replace with yours. Every site that keeps it looks the same, so replace it unless the user wants the chrome knot. A custom model is the biggest quality lever in this skill.
 
 ## Pick a source, in this order
 

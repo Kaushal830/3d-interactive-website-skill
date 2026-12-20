@@ -4,7 +4,7 @@ Open the `scripts/verify.py` screenshots (desktop and mobile, every chapter and 
 
 | # | Criterion | 0 = | 1 = | 2 = |
 | - | --- | --- | --- | --- |
-| 1 | **Hero object** | placeholder knot, flat or default-looking | decent model, adequate lighting | purpose-made or well-chosen model, lit like a product shot |
+| 1 | **Hero object** | sample knot, flat or default-looking | decent model, adequate lighting | purpose-made or well-chosen model, lit like a product shot |
 | 2 | **Lighting and material** | flat, blown out, or muddy | reads as 3D but generic | highlights, depth and edge definition; material suits the brand |
 | 3 | **Composition** | text over the object, clipping, dead space | clean but static | deliberate framing each chapter, object and copy balance, nothing clipped on mobile |
 | 4 | **Story** | camera just orbits | object changes a little | each chapter changes pose, material or subject and matches its copy |
@@ -21,5 +21,5 @@ Scores: 0 to 7 = amateur, 8 to 11 = decent template, 12 to 15 = good, **16 to 18
 
 - Lines 1, 3 and 5 are where AI-built sites most often lose points. Check them first.
 - If `verify.py` passes but a screenshot looks flat, empty or crowded, that is a 0 or 1 on lines 2 or 3. The script cannot see taste.
-- A site that scores 20 with the bundled placeholder knot is mis-scored: line 1 caps at 1 until a real model is used.
+- A site that scores 20 with the bundled sample knot is mis-scored: line 1 caps at 1 until a real model is used.
 - Never claim a number you did not earn by looking at the screenshots.

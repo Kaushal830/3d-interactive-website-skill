@@ -11,9 +11,11 @@ Build a production 3D website, never a demo. Every scene you ship must look lit,
 
 - Scaffold with Vite + React + Tailwind CSS. Never substitute Create React App, plain HTML, or a different framework unless the user names one.
 
-- Install exactly these packages for the 3D layer: `three @react-three/fiber @react-three/drei @react-three/postprocessing postprocessing gsap lenis`.
+- Install these packages for the 3D layer at these EXACT pinned versions (verified clean-room build; three/fiber/drei/postprocessing break each other when floated — bump deliberately and re-run the clean-room test, never float):
+  `three@0.187.0 @react-three/fiber@9.8.2 @react-three/drei@10.7.9 @react-three/postprocessing@3.2.2 postprocessing@6.39.6 gsap@3.15.1 lenis@1.3.32`
+  plus `react@19.3.1 react-dom@19.3.1` and dev: `vite@8.4.4 @vitejs/plugin-react@6.3.0 tailwindcss@4.3.5 @tailwindcss/vite@4.3.5`.
 
-- Optional, only when used: `react-router-dom` (multi-page), `@react-three/rapier` (physics recipe), `opentype.js` as a dev dependency (brand font for 3D text).
+- Optional, only when used: `react-router-dom@7.12.0` (multi-page), `@react-three/rapier@2.2.0` (physics recipe), `opentype.js` as a dev dependency (brand font for 3D text).
 
 - Use React Three Fiber for every scene. Raw Three.js is allowed only inside a custom shader or loader, never as the scene framework.
 
@@ -23,18 +25,19 @@ Follow in order. Do not skip steps 1 and 8; they are what separate a polished si
 
 1. **Brief.** Read `DIRECTION.md`. Fill the brief (subject, audience, one-line promise, mood, 4 to 6 chapters, CTA) before writing code. If the user gave almost nothing, make the choices yourself, state them in two lines, and proceed.
 2. **Optional reference study.** If the user names or links reference sites, follow `STUDY_REFERENCE.md` (techniques only, never copy a site).
-3. **Scaffold.** Vite + React + Tailwind via `@tailwindcss/vite`. Install the packages above. Copy `templates/index.css` to `src/index.css` and `templates/index.html` + `favicon.svg` to the project root/public (edit title, description, OG).
-4. **Copy the kit.** `references/*` to `src/components/3d/`, `recipes/*.jsx` to `src/components/3d/recipes/` (physics is optional: only if used, `npm i @react-three/rapier` and copy `recipes/optional/` to `src/components/3d/recipes/optional/`; without them the build still passes), `ui/*` to `src/components/ui/`, `templates/content/*.json` to `src/content/`, `templates/main.jsx` to `src/main.jsx`, `assets/fonts/` to `public/fonts/` (only for 3D text). Start from a template, never from a blank scene:
+3. **Scaffold (one command, preferred).** `node scripts/create-site.mjs <target-dir>` creates the Vite + React + Tailwind project with pinned versions, wires `@tailwindcss/vite` in `vite.config.js`, copies every kit file to its correct destination (below), and runs the build. Add `--physics` / `--router` only when those features are used. Then edit title, description and OG in `index.html`.
+   Manual fallback, exact destinations: scaffold Vite React; install the pinned packages above INCLUDING `tailwindcss` + `@tailwindcss/vite`; add `tailwindcss()` to the plugins in `vite.config.js` and alias `three` to the kit shim (`resolve.alias: [{ find: /^three$/, replacement: fileURLToPath(new URL('./src/components/3d/three-compat.js', import.meta.url)) }]` — three r183+ deprecates `THREE.Clock`, which fiber 9.8 still constructs; the shim swaps in a Timer-backed Clock so the console stays warning-free); delete the scaffold's `src/App.jsx` and `src/App.css`; copy `templates/index.css` → `src/index.css`, `templates/index.html` → `index.html` (project root), `templates/favicon.svg` → `public/favicon.svg`, `assets/poster.svg` → `public/poster.svg`, `assets/hero-sculpture.glb` → `public/assets/hero-sculpture.glb`, `assets/fonts/` → `public/fonts/`.
+4. **Copy the kit** (the scaffolder already did this; manual route): `references/*` → `src/components/3d/`, `recipes/*.jsx` → `src/components/3d/recipes/` (physics optional: only if used, install `@react-three/rapier@2.2.0` and copy `recipes/optional/` → `src/components/3d/recipes/optional/`; without them the build still passes), `ui/*` → `src/components/ui/`, `templates/content/*.json` → `src/content/`, `templates/main.jsx` → `src/main.jsx`, and `templates/FullPage.jsx`, `templates/RecipeLab.jsx`, `templates/App.jsx`, `templates/MultiPage.jsx` → `src/` (main.jsx imports them from there). Start from a template, never from a blank scene:
    - Full one-page site: `templates/FullPage.jsx` (loader, cursor, nav, scroll story, marquee, features, horizontal process, stats, testimonial, working form, footer, sound, language switch).
    - Several pages (work, case studies, about, 404) over one persistent canvas with page transitions: `templates/MultiPage.jsx` (render it in `main.jsx`; needs `react-router-dom`).
    - Single hero / minimal story: `templates/App.jsx`.
    - Effect preview: `templates/RecipeLab.jsx` (`?recipe=...`).
 5. **Pick preset and recipes** from the tables below. One preset. One or two recipes. Call `applyPresetCss(preset)` once.
-6. **Hero model.** Read `ASSETS.md`: user file, then connected generator, then procedural fallback. The bundled knot is a placeholder only. Run `scripts/optimize-model.sh`; serve at `/assets/<name>.glb`.
+6. **Hero model.** Read `ASSETS.md`: user file, then connected generator, then procedural fallback. The bundled knot is a sample model — replace with yours. Run `scripts/optimize-model.sh`; serve the file from `public/assets/<name>.glb` so its URL is `/assets/<name>.glb` (the scaffolder already placed the sample at `public/assets/hero-sculpture.glb`).
 7. **Write the story.** Edit `CHAPTERS` in `ScrollStory.jsx` (camera, object pose, particle level), placing cameras by eye with `?author` (CameraAuthor), and keep one chapter section per entry (the `Chapters` component renders them from `content.chapters`). Keep text and object on opposite sides. Replace ALL copy in `src/content/*.json` with copy specific to the subject (rules in `DIRECTION.md`); delete languages and sections the brief does not need.
    Then switch on only the site features the brief needs (next section).
 8. **Verify, measure and score.** `npm run build`, serve the build, then:
-   - `python3 -I scripts/verify.py http://localhost:4173 verify-out <chapters>` (`VERIFY_FAST=1` while iterating). Open every screenshot, desktop and mobile, including no-webgl and reduced-motion.
+   - `python3 -I scripts/verify.py http://localhost:4173 verify-out <chapters>` (`VERIFY_FAST=1` while iterating). Open every screenshot, desktop and mobile, including no-webgl and reduced-motion. Console errors AND warnings fail the run (deprecations included).
    - `python3 -I scripts/perf.py dist "http://localhost:4173/?debug"` and fix budget warnings.
    - Score with `QUALITY_BAR.md`. Below 16/20: fix the lowest lines, repeat. Copy `verify-out/poster.webp` to `public/poster.webp`.
 9. **Ship.** `SEO.md` prerender (with `VITE_SITE_URL`), then the `DEPLOY.md` checklist. Report the final score, the weakest line, and what was not tested (see Limits).
@@ -146,7 +149,7 @@ Self-contained effects reading the shared `story` state (`<ScrollStory />` must 
 - Never combine `metalness: 1` with `transmission`. It renders black and costs an extra render pass. Keep `transmission: 0` on chrome.
 - `assets/hero-sculpture.glb` has no normals. `InteractiveMesh` calls `computeVertexNormals()` on load; keep that line, or the chrome renders flat grey.
 - Set `html, body { background: #050505; margin: 0 }` in the project CSS, or the Vite template shows white (`templates/index.css` does this; light presets override via CSS vars).
-- The WebGL-off fallback shows `/poster.webp`. Copy `verify-out/poster.webp` to `public/poster.webp` or the fallback is text on a plain background.
+- The WebGL-off fallback shows the bundled starter poster `/poster.svg` out of the box. Before shipping, replace it with a real hero screenshot: copy `verify-out/poster.webp` to `public/poster.webp` and point `poster` at it.
 - Scene components read `input` from `input.js`, never `state.pointer`, or touch devices get no interaction.
 - ScrollTrigger `pin: true` moves the pinned element into a `.pin-spacer`. Always wrap a pinned section in your own container (HorizontalScroll does), or React throws `removeChild` on route changes.
 - `useLenisScrollTrigger` must only kill its own ScrollTrigger on cleanup; killing all of them breaks reveals on other components.
@@ -174,16 +177,17 @@ Self-contained effects reading the shared `story` state (`<ScrollStory />` must 
 ## File map
 
 - Docs: `SKILL.md` (this), `DIRECTION.md` brief and copy rules, `QUALITY_BAR.md` scoring, `STUDY_REFERENCE.md`, `ASSETS.md`, `SITE_FEATURES.md`, `SEO.md`, `DEPLOY.md`.
-- `references/` core: `SceneShell`, `SceneRig`, `presets.js`, `ScrollStory`, `ScrollCamera`, `InteractiveMesh`, `ParticleField`, `Loader`, `input.js`, `Sound.js`.
+- `references/` core: `SceneShell`, `SceneRig`, `presets.js`, `ScrollStory`, `ScrollCamera` (hook only — the legacy camera component was removed; never mount a second camera driver beside ScrollStory), `InteractiveMesh`, `ParticleField`, `Loader`, `input.js`, `Sound.js`.
 - `recipes/` effects (table above). `ui/` page kit: `Nav`, `SplitText`, `Marquee`, `Sections`, `Chapters`, `HorizontalScroll`, `Seo`, `Transition`, `i18n`, `SoundToggle`, `TiltToggle`.
 - `templates/` `FullPage.jsx`, `MultiPage.jsx`, `App.jsx`, `RecipeLab.jsx`, `main.jsx`, `index.css`, `index.html`, `favicon.svg`, `content/en.json` + `es.json`, `server/contact-handler.js`.
-- `scripts/` `optimize-model.sh`, `verify.py`, `perf.py`, `prerender.py`, `fetch-content.mjs`, `font-to-typeface.mjs`.
-- `assets/` `hero-sculpture.glb` placeholder knot, `fonts/inter-bold.typeface.json` (OFL).
+- `scripts/` `create-site.mjs` (one-command scaffolder), `check-demo-sync.mjs` (demo drift check), `optimize-model.sh`, `verify.py`, `perf.py`, `prerender.py`, `fetch-content.mjs`, `font-to-typeface.mjs`.
+- `assets/` `hero-sculpture.glb` sample model — replace with yours, `poster.svg` starter fallback poster, `fonts/inter-bold.typeface.json` (OFL).
 
 ## Limits to state honestly in the final report
 
 - Verification is headless software rendering: no real GPU, no real finger touch, no real tilt sensor, no real speakers. Say so; recommend a check on a real phone. `perf.py` fps is only valid for before/after comparison.
-- The bundled knot is a placeholder; a site is only as good as its hero model (rubric line 1 caps at 1 without a real one). AI-generated models are usually weaker than purpose-made ones.
+- The bundled knot is a sample model; a site is only as good as its hero model (rubric line 1 caps at 1 without a real one). AI-generated models are usually weaker than purpose-made ones.
+- Bundle weight is real: the full template builds to about 1.56 MB main JS (about 454 KB gzip) plus the hero model. This is a premium hero-site stack, not a lightweight landing page; physics adds about 850 KB gzip lazy-loaded when used.
 - Not tested: a real Resend send, a real CMS, H.264 video in the test browser, the Next.js path (documented, not built), iOS permission flows.
 - The `glass` preset reads as smoked glass. Combining many recipes is heavy; keep to one or two.
 - The skill raises the floor and the polish. It cannot supply a custom model, brand, or art direction the user has not provided.

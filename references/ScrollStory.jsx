@@ -120,8 +120,15 @@ export const story = {
 
 /** Called by Loader when the curtain lifts. Runs the camera/object fly-in. */
 export function startIntro() {
+  if (story.ready) return
   story.ready = true
-  gsap.to(story, { intro: 1, duration: 2.6, ease: 'power3.out' })
+  const reduced =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduced) {
+    story.intro = 1 // settle instantly: no fly-in for reduced-motion visitors
+  } else {
+    gsap.to(story, { intro: 1, duration: 2.6, ease: 'power3.out' })
+  }
   window.dispatchEvent(new CustomEvent('story:ready'))
 }
 
@@ -262,6 +269,11 @@ export function useChapterReveals(containerRef) {
   useEffect(() => {
     const root = containerRef?.current
     if (!root) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Static, fully visible copy. No reveal/hide animation at all.
+      gsap.set(root.querySelectorAll('[data-reveal]'), { y: 0, opacity: 1 })
+      return undefined
+    }
     const ctx = gsap.context(() => {
       const sections = gsap.utils.toArray('[data-chapter]', root)
       sections.forEach((section, index) => {

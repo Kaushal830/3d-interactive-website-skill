@@ -51,7 +51,7 @@ export default function App() {
       <Loader />
       <Cursor />
       <div className="stage">
-        <SceneShell preset={preset} rig={false} poster="/poster.webp">
+        <SceneShell preset={preset} rig={false} poster="/poster.svg">
           <ScrollStory preset={preset} triggerRef={pageRef} />
           <InteractiveMesh preset={preset} />
           <ParticleField preset={preset} />
