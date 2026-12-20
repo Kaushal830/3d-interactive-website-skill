@@ -67,7 +67,7 @@ export default function InstancedShapes({
       const r = spread[0] + rand() * (spread[1] - spread[0])
       const sq = Math.sqrt(1 - u * u)
       let x = sq * Math.cos(th) * r
-      const y = u * r * 0.75
+      let y = u * r * 0.75
       let z = sq * Math.sin(th) * r
       if (z > 1.5 && Math.abs(x) < 3.2) z = -z // push away from the camera axis
       // TEXT ZONE: headlines occupy the central band on both sides across
@@ -75,6 +75,11 @@ export default function InstancedShapes({
       // backdrop, or it will overlap type. Push such shapes out sideways.
       if (Math.abs(x) < 3.6 && Math.abs(y) < 2.4 && z > -3) {
         x = (x < 0 ? -1 : 1) * (3.6 + rand() * 1.6)
+      }
+      // NAV ZONE: the top-right holds the nav CTA pill. A shape drifting
+      // behind it reads as a smudge on the button, so keep that corner clear.
+      if (x > 2.4 && y > 1.7 && z > -3) {
+        y = 1.7 - rand() * 1.2
       }
       return {
         base: new THREE.Vector3(x, y, z),
@@ -101,7 +106,7 @@ export default function InstancedShapes({
     const t = state.clock.elapsedTime
     const { x: px, y: py } = input
     if (group.current) {
-      group.current.rotation.y = story.progress * 1.2 + t * 0.015
+      group.current.rotation.y = story.progress * 0.45 + t * 0.015 // small: a big swing rotates side shapes into the text zone
       group.current.rotation.x = Math.sin(story.progress * 3) * 0.08
     }
     items.forEach((it, i) => {

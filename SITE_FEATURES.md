@@ -54,14 +54,14 @@ Synthesized with WebAudio: no audio files, nothing to license or load.
 | `recipes/Extruded3DText.jsx` | bevelled 3D type in the preset material | needs `public/fonts/` from `assets/fonts/` (Inter Bold, OFL, ASCII); brand font via `scripts/font-to-typeface.mjs` |
 | `recipes/CameraAuthor.jsx` | orbit the camera by eye, copy JSON into `CHAPTERS` | dev only; open any page with `?author` |
 
-Tested: all rendered in a build; physics piles and scatters, video plays a real webm, text extrudes with bevels, camera author reports JSON and updates on drag. Not tested: H.264 video (the test browser lacks the codec), touch on the physics recipe.
+Tested: all rendered in a build; physics piles and scatters, video plays real WebM and H.264 MP4 textures (ffmpeg test pattern, frame-checked), text extrudes with bevels, camera author reports JSON and updates on drag. Not tested: touch on the physics recipe, video on a real phone (autoplay policies vary).
 
 ## 6. Content, languages and a CMS (`ui/i18n.jsx`, `templates/content/*.json`, `scripts/fetch-content.mjs`)
 
 - All copy lives in `src/content/<lang>.json`; components read `useContent()`. Switch language with `<LangSwitch />` or `?lang=es`. Sets `<html lang>`.
 - Limit: it swaps text on one URL, which search engines index as one language. For ranking in several languages use real `/es/...` routes and prerender each.
 - CMS: `node scripts/fetch-content.mjs es $URL` pulls JSON from any source (Sanity/Contentful/Strapi through a small endpoint, a Sheet, your API) into `src/content/es.json` and FAILS if keys the site reads are missing. Run it before `vite build`; trigger a rebuild from the CMS webhook.
-- Tested: language switch in a browser; fetcher against a local server (valid, missing key, 404). Not tested: a real CMS.
+- Tested: language switch in a browser; fetcher against a local server (valid, missing keys fail loudly, 404, bearer token sent). Not tested: a real CMS account (Sanity/Contentful/Strapi need your own endpoint mapping).
 
 ## 7. SEO (`ui/Seo.jsx`, `scripts/prerender.py`, `SEO.md`)
 

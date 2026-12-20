@@ -1,0 +1,193 @@
+{
+  "brand": "AURIC",
+  "chapters": [
+    {
+      "body": "A product hero that moves as you scroll. Replace the sample model with yours.",
+      "cta": "See pricing",
+      "eyebrow": "AURIC One",
+      "href": "#pricing",
+      "title": [
+        "Light,",
+        "engineered."
+      ]
+    },
+    {
+      "body": "Every chapter re-poses the product. Put your strongest angle second, your detail shot third.",
+      "eyebrow": "01 / Design",
+      "title": [
+        "Shaped by",
+        "reflection"
+      ]
+    },
+    {
+      "body": "Macro chapter: materials, finish, the one detail competitors cannot copy.",
+      "eyebrow": "02 / Detail",
+      "title": [
+        "Closer",
+        "than eyes"
+      ]
+    },
+    {
+      "body": "Close on the offer. Price, guarantee and one clear button below.",
+      "cta": "Pre-order",
+      "eyebrow": "03 / Yours",
+      "href": "#pricing",
+      "title": [
+        "Own the",
+        "moment"
+      ]
+    }
+  ],
+  "contact": {
+    "copy": "Wire VITE_CONTACT_ENDPOINT or VITE_CONTACT_MAILTO before shipping; never ship a form that goes nowhere.",
+    "title": "Questions before you order?"
+  },
+  "features": {
+    "eyebrow": "Why AURIC",
+    "items": [
+      {
+        "body": "Name the actual material and finish. Specifics sell; adjectives do not.",
+        "title": "Real materials"
+      },
+      {
+        "body": "One number a buyer can verify beats ten superlatives.",
+        "title": "Measured, not claimed"
+      },
+      {
+        "body": "Warranty, spare parts and repair policy, stated plainly.",
+        "title": "Made to last"
+      }
+    ],
+    "title": "Built to be touched"
+  },
+  "footer": {
+    "brand": "AURIC",
+    "links": [
+      {
+        "href": "#pricing",
+        "label": "Pricing"
+      },
+      {
+        "href": "#specs",
+        "label": "Specs"
+      }
+    ]
+  },
+  "marquee": [
+    "Free shipping",
+    "30-day returns",
+    "2-year warranty",
+    "Carbon-neutral delivery"
+  ],
+  "meta": {
+    "description": "A scroll-driven product landing template: 3D hero story, features, specs and pricing. Replace this copy with your product.",
+    "title": "AURIC One | The object, engineered"
+  },
+  "nav": {
+    "cta": {
+      "href": "#pricing",
+      "label": "Pre-order"
+    },
+    "links": [
+      {
+        "href": "#design",
+        "label": "Design"
+      },
+      {
+        "href": "#specs",
+        "label": "Specs"
+      },
+      {
+        "href": "#pricing",
+        "label": "Pricing"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "tiers": [
+      {
+        "cta": "Pre-order Standard",
+        "features": [
+          "Product in standard finish",
+          "USB-C cable",
+          "2-year warranty"
+        ],
+        "href": "#contact",
+        "name": "Standard",
+        "note": "Core product, standard finish",
+        "price": "$149"
+      },
+      {
+        "cta": "Pre-order Studio",
+        "features": [
+          "Everything in Standard",
+          "Premium finish",
+          "Travel case",
+          "Priority support"
+        ],
+        "highlight": true,
+        "href": "#contact",
+        "name": "Studio",
+        "note": "Most popular",
+        "price": "$199"
+      },
+      {
+        "cta": "Pre-order Limited",
+        "features": [
+          "Everything in Studio",
+          "Numbered edition",
+          "Signed certificate"
+        ],
+        "href": "#contact",
+        "name": "Limited",
+        "note": "Numbered run of 500",
+        "price": "$299"
+      }
+    ],
+    "title": "Pick your finish"
+  },
+  "specs": {
+    "eyebrow": "Tech specs",
+    "rows": [
+      [
+        "Dimensions",
+        "Replace with real measurements"
+      ],
+      [
+        "Weight",
+        "180 g"
+      ],
+      [
+        "Materials",
+        "Replace with real materials"
+      ],
+      [
+        "In the box",
+        "Product, cable, quick-start guide"
+      ],
+      [
+        "Warranty",
+        "2 years, parts and labour"
+      ]
+    ],
+    "title": "The fine print, up front"
+  },
+  "stats": [
+    {
+      "label": "Battery or runtime",
+      "suffix": "h",
+      "value": 42
+    },
+    {
+      "label": "Total weight",
+      "suffix": "g",
+      "value": 180
+    },
+    {
+      "label": "Free returns",
+      "suffix": " days",
+      "value": 30
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Performance report: bundle sizes, draw-call budget, load timing, frame pacing.
 
@@ -94,7 +95,8 @@ def summarize(t):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(args=GL)
+    exe = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE") or None
+    browser = p.chromium.launch(args=GL, executable_path=exe) if exe else p.chromium.launch(args=GL)
     for label, ctx_args in (("desktop 1280x800", dict(viewport={"width": 1280, "height": 800})),
                             ("mobile 390x844", dict(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True))):
         ctx = browser.new_context(**ctx_args)

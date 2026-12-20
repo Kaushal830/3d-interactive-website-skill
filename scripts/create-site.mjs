@@ -3,7 +3,7 @@
  * create-site.mjs — one-command scaffolder for the 3d-interactive-website skill.
  *
  *   node scripts/create-site.mjs <target-dir> [--skip-install] [--skip-build]
- *                                              [--physics] [--router]
+ *                                               [--physics] [--router] [--product]
  *
  * Creates a Vite + React + Tailwind project with PINNED dependency versions
  * (the exact set this kit was verified against), copies every kit file to its
@@ -33,7 +33,7 @@ const args = process.argv.slice(2)
 const flags = new Set(args.filter((a) => a.startsWith('--')))
 const targetArg = args.find((a) => !a.startsWith('--'))
 if (!targetArg) {
-  console.error('Usage: node scripts/create-site.mjs <target-dir> [--skip-install] [--skip-build] [--physics] [--router]')
+  console.error('Usage: node scripts/create-site.mjs <target-dir> [--skip-install] [--skip-build] [--physics] [--router] [--product]')
   process.exit(2)
 }
 const target = resolve(targetArg)
@@ -109,6 +109,14 @@ copy('assets/fonts', 'public/fonts')
 copy('templates/index.css', 'src/index.css')
 copy('templates/main.jsx', 'src/main.jsx')
 copy('templates/FullPage.jsx', 'src/FullPage.jsx')
+copy('templates/ProductLanding.jsx', 'src/ProductLanding.jsx')
+if (flags.has('--product')) {
+  // Vertical template: product landing (pricing + specs) as the home page.
+  writeFileSync(
+    join(target, 'src/main.jsx'),
+    `import { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport './index.css'\nimport ProductLanding from './ProductLanding.jsx'\n\ncreateRoot(document.getElementById('root')).render(\n  <StrictMode>\n    <ProductLanding />\n  </StrictMode>\n)\n`
+  )
+}
 copy('templates/RecipeLab.jsx', 'src/RecipeLab.jsx')
 copy('templates/App.jsx', 'src/App.jsx')
 copy('templates/MultiPage.jsx', 'src/MultiPage.jsx')

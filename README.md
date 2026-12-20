@@ -14,6 +14,16 @@ An agent skill that makes your coding agent build **cinema-grade 3D websites**: 
 
 > **The demo above is the skill's output.** HALO is a fictional product. The headphone model was generated in code (see [`examples/halo-demo/tools`](examples/halo-demo/tools)) and optimised to 0.5 MB with the skill's own script. Verified with the skill's `verify.py` and `perf.py`: 50 draw calls, 298k triangles, 967 KB transferred, 0 console errors (headless software GL).
 
+**Three demos, three art directions, zero third-party assets** (all hero models are code-generated, MIT like the repo):
+
+| Demo | Product | Direction | Source |
+|---|---|---|---|
+| HALO One | Headphones | Black/gold, pedestal | [`examples/halo-demo`](examples/halo-demo) · [live](https://kaushal830.github.io/3d-interactive-website-skill/) |
+| AMBRE | Perfume | Warm ivory/amber editorial, serif | [`examples/ambre-demo`](examples/ambre-demo) |
+| PULSE | Smartwatch | Graphite + electric cyan tech | [`examples/pulse-demo`](examples/pulse-demo) |
+
+AMBRE and PULSE are source-only for now (run `npm ci && npm run build` inside each); only HALO is deployed to GitHub Pages (`docs/`). Each demo passes `verify.py` desktop + mobile + reduced-motion + no-WebGL with zero console errors and warnings.
+
 ## Install
 
 **Claude Code**
@@ -57,7 +67,7 @@ Tested end to end with Claude Code's skill loader. The Cursor and Codex lines us
 - Verified in headless Chromium with software WebGL: no real GPU, finger touch, tilt sensor or speakers. Check on a real phone before shipping.
 - The bundled chrome knot is a sample model — replace with yours. A real hero model decides how good the site looks. `ASSETS.md` explains how to get one.
 - Bundle weight, plainly: the full template builds to about 1.56 MB main JS (about 454 KB gzip) plus your hero model. Premium hero-site stack, not a lightweight landing page. The physics recipe adds about 850 KB gzip, lazy-loaded, only when used.
-- No real contact-form send, CMS or H.264 video playback was tested. The Next.js path is documented, not built.
+- Contact handler, CMS fetch, sound and WebM + H.264 video playback are tested headless (mocked Resend / local CMS server; no real email or real CMS account was used). The Next.js path is documented, not built — treat it as untested.
 
 ## What is inside
 
@@ -71,6 +81,8 @@ Tested end to end with Claude Code's skill loader. The Cursor and Codex lines us
 ├── SITE_FEATURES.md      # touch, form, sound, multi-page, extras, content/i18n/CMS, perf
 ├── SEO.md                # meta, JSON-LD, prerender, sitemap, Next.js notes (untested)
 ├── DEPLOY.md             # shipping checklist, hosting, SPA rewrites, caching
+├── PREMIUM.md            # free (MIT) vs premium pack plan
+├── DEVICE_TEST.md        # real-phone test checklist (headless cannot prove this)
 ├── references/           # SceneShell, SceneRig, presets.js, ScrollStory, ScrollCamera,
 │                         # InteractiveMesh, ParticleField, Loader, input.js, Sound.js (ScrollCamera = hook only)
 ├── recipes/              # ParticleMorph, ExplodeGroup, LiquidImage, GalleryRing, BackdropText,
@@ -78,9 +90,9 @@ Tested end to end with Claude Code's skill loader. The Cursor and Codex lines us
 │                         # Extruded3DText, CameraAuthor, Cursor
 ├── ui/                   # Nav, SplitText, Marquee, Sections, Chapters, HorizontalScroll, Seo,
 │                         # Transition, i18n, SoundToggle, TiltToggle
-├── templates/            # FullPage, MultiPage, App, RecipeLab, main.jsx, index.css, index.html,
+├── templates/            # FullPage, MultiPage, ProductLanding, App, RecipeLab, main.jsx, index.css, index.html,
 │   │                     # favicon.svg
-│   ├── content/          # en.json, es.json (all page copy)
+│   ├── content/          # en.json, es.json, product.json (all page copy)
 │   └── server/           # contact-handler.js (Resend; Workers/Vercel/Netlify/Deno/Bun)
 ├── scripts/              # create-site.mjs, check-demo-sync.mjs, optimize-model.sh, verify.py,
 │                         # fetch-content.mjs, font-to-typeface.mjs
@@ -92,7 +104,7 @@ Tested end to end with Claude Code's skill loader. The Cursor and Codex lines us
 One command scaffolds a site with pinned versions and builds it:
 
 ```bash
-node scripts/create-site.mjs my-site            # add --physics / --router if needed
+node scripts/create-site.mjs my-site            # add --physics / --router / --product if needed
 ```
 
 Manual installs must use the exact pinned versions (floating three/fiber/drei breaks):
@@ -106,4 +118,4 @@ npm install -D opentype.js              # only to convert a brand font for 3D te
 pip install playwright pillow && playwright install chromium   # for scripts/verify.py
 ```
 
-CI (`.github/workflows/ci.yml`) scaffolds a clean-room site, builds it and the HALO demo, and render-checks both headless on every push/PR — console errors and warnings fail.
+CI (`.github/workflows/ci.yml`, pending the GitHub App *workflows* permission — see the PR) scaffolds clean-room + product sites, builds all three demos, runs the claim tests, and render-checks everything headless — console errors and warnings fail.
