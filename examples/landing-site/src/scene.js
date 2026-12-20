@@ -1,169 +1,166 @@
-/* Code-generated chrome sculpture: a raymarched torus + orbiting sphere,
-   blended with a smooth-minimum. No model file, no texture, no CDN.
-   Falls back to the CSS poster when WebGL is unavailable, and renders a
-   single static frame under prefers-reduced-motion. */
+/* Small floating chrome shards, distributed down the whole page.
+   The earlier design had one large liquid sculpture; this replaces it with
+   many small faceted pieces that drift quietly in the margins, so the type
+   stays the subject. Canvas 2D — no model, no texture, no dependency.
+   Shards live in the side gutters (and, on wide screens, a few tiny ones
+   further in at low opacity) so they never sit over text. Gentle float,
+   slight pointer and scroll parallax. Static under reduced motion. */
 (function () {
   "use strict";
-  var canvas = document.getElementById("scene");
-  var gl = null;
-  try {
-    gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false }) ||
-         canvas.getContext("experimental-webgl", { alpha: true });
-  } catch (e) { gl = null; }
-  if (!gl) { document.body.classList.add("no-webgl"); return; }
-
-  var VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-  var FRAG = [
-    "precision highp float;",
-    "uniform vec2 uRes; uniform float uTime; uniform float uProg;",
-    "uniform vec2 uPtr; uniform vec2 uOff; uniform float uScale;",
-    "uniform float uTint; uniform float uAlpha;",
-    "mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}",
-    "mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}",
-    "float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);",
-    "  return mix(b,a,h)-k*h*(1.-h);}",
-    "float map(vec3 p){",
-    "  float tw = uProg*2.4;",
-    "  vec3 q = rotY(uTime*.22 + tw) * rotX(.55 + sin(uTime*.13)*.18 + uProg*.9) * p;",
-    "  float ang = atan(q.y, q.x);",
-    "  float tube = .34 + .085*sin(ang*3. + uTime*.4);",
-    "  vec2 t = vec2(length(q.xy) - .86, q.z);",
-    "  float torus = length(t) - tube;",
-    "  vec3 sp = q - vec3(cos(uTime*.5)*1.25, sin(uTime*.5)*.8, .35*sin(uTime*.33));",
-    "  float orb = length(sp) - .30;",
-    "  float core = length(q) - (.30 + .05*sin(uTime*.8));",
-    "  return smin(smin(torus, orb, .42), core, .30);",
-    "}",
-    "vec3 normal(vec3 p){",
-    "  vec2 e = vec2(.0016, -.0016);",
-    "  return normalize(e.xyy*map(p+e.xyy) + e.yyx*map(p+e.yyx) +",
-    "                   e.yxy*map(p+e.yxy) + e.xxx*map(p+e.xxx));",
-    "}",
-    "vec3 env(vec3 d){",
-    "  float h = d.y*.5 + .5;",
-    "  vec3 col = mix(vec3(.015,.02,.03), vec3(.34,.46,.58), pow(h,1.6));",
-    "  col += vec3(.95,.98,1.) * pow(max(0., 1.-abs(d.y-.42)*3.2), 6.) * .9;",
-    "  col += vec3(.55,.75,.95) * pow(max(0., dot(d, normalize(vec3(-.6,.25,.75)))), 8.) * .8;",
-    "  col += vec3(.98,.82,.55) * pow(max(0., dot(d, normalize(vec3(.75,-.35,.5)))), 10.) * .55;",
-    "  float stripes = smoothstep(.92,1., sin(d.x*14. + d.y*4.)*.5+.5);",
-    "  col += vec3(.8,.9,1.) * stripes * .18;",
-    "  return col;",
-    "}",
-    "void main(){",
-    "  vec2 uv = (gl_FragCoord.xy*2. - uRes) / min(uRes.x, uRes.y);",
-    "  vec2 suv = (uv - uOff) / uScale;",
-    "  float glow = exp(-dot(suv,suv)*1.15);",
-    "  vec3 ro = vec3(uPtr.x*.35, uPtr.y*.25, 4.4);",
-    "  vec3 rd = normalize(vec3(suv, -2.1));",
-    "  float t = 0.; float hit = 0.;",
-    "  if(dot(suv,suv) < 3.4) for(int i=0;i<56;i++){",
-    "    vec3 p = ro + rd*t;",
-    "    float d = map(p);",
-    "    if(d < .0012){ hit = 1.; break; }",
-    "    t += d*.82;",
-    "    if(t > 9.) break;",
-    "  }",
-    "  vec3 col = vec3(.35,.55,.75) * glow * .16;",
-    "  float alpha = glow * .5;",
-    "  if(hit > .5){",
-    "    vec3 p = ro + rd*t;",
-    "    vec3 n = normal(p);",
-    "    vec3 r = reflect(rd, n);",
-    "    float fres = pow(1. - max(0., dot(-rd, n)), 3.);",
-    "    vec3 tintA = mix(vec3(.88,.96,1.05), vec3(1.08,.92,.68), clamp(uTint*2.,0.,1.));",
-    "    vec3 tint = mix(tintA, vec3(.72,1.02,1.12), clamp(uTint*2.-1.,0.,1.));",
-    "    col = env(r) * tint * 1.25;",
-    "    col += vec3(.65,.85,1.) * fres * .85;",
-    "    vec3 ld = normalize(vec3(-.55,.8,.65));",
-    "    col += vec3(1.) * pow(max(0., dot(r, ld)), 90.) * 1.4;",
-    "    col = col / (col + .72) * 1.55;",
-    "    alpha = 1.;",
-    "  }",
-    "  gl_FragColor = vec4(col, alpha);",
-    "}"
-  ].join("\n");
-
-  function shader(type, src) {
-    var s = gl.createShader(type);
-    gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
-    return s;
-  }
-  var vs = shader(gl.VERTEX_SHADER, VERT), fs = shader(gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) { document.body.classList.add("no-webgl"); return; }
-  var prog = gl.createProgram();
-  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    document.body.classList.add("no-webgl"); return;
-  }
-  gl.useProgram(prog);
-  var buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-  var loc = gl.getAttribLocation(prog, "p");
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  var U = {};
-  ["uRes","uTime","uProg","uPtr","uOff","uScale","uTint","uAlpha"].forEach(function (n) {
-    U[n] = gl.getUniformLocation(prog, n);
-  });
+  var canvas = document.getElementById("shards");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ptr = { x: 0, y: 0 }, ptrT = { x: 0, y: 0 };
-  var progCur = 0, start = performance.now(), raf = 0, running = false;
-  var pose = { x: 0.92, y: 0.08, s: 0.92, tint: 0, alpha: 1 };
+  var W = 0, H = 0, DPR = 1;
+  var pointerX = 0, pointerY = 0, targetPX = 0, targetPY = 0;
+  var scrollY = window.scrollY || 0;
+
+  /* Deterministic pseudo-random so the composition is composed, not noisy. */
+  var seed = 20261220;
+  function rand() {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  }
+
+  var TINTS = [
+    { hi: "#dfeef8", mid: "#5d7d94", lo: "#141d26" },  /* ice chrome */
+    { hi: "#f7ead0", mid: "#9a7c46", lo: "#241b0e" },  /* gold */
+    { hi: "#dcf4fa", mid: "#4d8296", lo: "#10222a" },  /* cyan */
+    { hi: "#f2f3f5", mid: "#7c8087", lo: "#1c1e22" }   /* plain silver */
+  ];
+
+  var shards = [];
+  function buildShards() {
+    seed = 20261220;
+    shards = [];
+    var mobile = W < 760;
+    var count = mobile ? 14 : 28;
+    for (var i = 0; i < count; i++) {
+      /* x: mostly in the gutters; a few small ones further in on desktop */
+      var side = rand() < 0.5 ? 0 : 1;
+      var gutter = mobile ? 0.055 : 0.13;
+      var inner = false; /* never over text */
+      var fx;
+      if (inner) fx = 0.22 + rand() * 0.56;
+      else fx = side === 0 ? rand() * gutter : 1 - rand() * gutter;
+      var size = 6 + rand() * (mobile ? 8 : 15);
+      /* irregular convex shard outline, 5-7 points */
+      var pts = [], n = 5 + Math.floor(rand() * 3);
+      for (var j = 0; j < n; j++) {
+        var a = (j / n) * Math.PI * 2;
+        var r = 0.55 + rand() * 0.45;
+        pts.push([Math.cos(a) * r, Math.sin(a) * r * (0.7 + rand() * 0.5)]);
+      }
+      shards.push({
+        fx: fx,
+        fy: rand(),                       /* position in page-height space */
+        size: size,
+        pts: pts,
+        tint: TINTS[Math.floor(rand() * TINTS.length)],
+        alpha: 0.6 + rand() * 0.35,
+        depth: 0.3 + rand() * 0.7,        /* parallax factor */
+        phase: rand() * Math.PI * 2,
+        drift: 5 + rand() * 9,            /* float amplitude, px */
+        speed: 0.25 + rand() * 0.4,
+        rot: rand() * Math.PI * 2,
+        rotSpeed: (rand() - 0.5) * 0.12
+      });
+    }
+  }
 
   function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 1) * (window.innerWidth < 760 ? 0.8 : 0.85);
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    if (reduced) frame(performance.now());
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildShards();
+    if (reduced) draw(0);
   }
-  function frame(now) {
-    var t = reduced ? 2.4 : (now - start) / 1000;
-    ptr.x += (ptrT.x - ptr.x) * 0.045;
-    ptr.y += (ptrT.y - ptr.y) * 0.045;
-    var target = window.__scrollProgress || 0;
-    progCur += (target - progCur) * 0.06;
-    var mobile = window.innerWidth < 900;
-    var tp = window.__pose;
-    if (tp && !reduced) {
-      var k = 0.07;
-      pose.x += (tp.x - pose.x) * k; pose.y += (tp.y - pose.y) * k;
-      pose.s += (tp.s - pose.s) * k; pose.tint += (tp.tint - pose.tint) * k;
-      pose.alpha += (tp.alpha - pose.alpha) * k;
-    }
-    gl.uniform2f(U.uRes, canvas.width, canvas.height);
-    gl.uniform1f(U.uTime, t);
-    gl.uniform1f(U.uProg, progCur);
-    gl.uniform2f(U.uPtr, ptr.x, ptr.y);
-    if (reduced) {
-      if (mobile) gl.uniform2f(U.uOff, 0.78, 1.52);
-      else gl.uniform2f(U.uOff, 0.92, 0.08);
-      gl.uniform1f(U.uScale, mobile ? 0.52 : 0.92);
-      gl.uniform1f(U.uTint, 0); gl.uniform1f(U.uAlpha, 1);
-    } else {
-      gl.uniform2f(U.uOff, pose.x, pose.y);
-      gl.uniform1f(U.uScale, pose.s);
-      gl.uniform1f(U.uTint, pose.tint);
-      gl.uniform1f(U.uAlpha, pose.alpha);
-    }
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (running && !reduced) raf = requestAnimationFrame(frame);
+
+  function pageHeight() {
+    return Math.max(H, document.documentElement.scrollHeight);
   }
+
+  function drawShard(s, x, y, rot) {
+    var g = ctx.createLinearGradient(x - s.size, y - s.size, x + s.size, y + s.size);
+    g.addColorStop(0, s.tint.hi);
+    g.addColorStop(0.28, s.tint.mid);
+    g.addColorStop(0.62, s.tint.lo);
+    g.addColorStop(1, "#0a0e13");
+    ctx.save();
+    ctx.globalAlpha = s.alpha;
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    for (var i = 0; i < s.pts.length; i++) {
+      var px = s.pts[i][0] * s.size, py = s.pts[i][1] * s.size;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+    /* one bright facet edge — the chrome glint */
+    ctx.beginPath();
+    ctx.moveTo(s.pts[0][0] * s.size, s.pts[0][1] * s.size);
+    ctx.lineTo(s.pts[1][0] * s.size, s.pts[1][1] * s.size);
+    ctx.lineTo(0, 0);
+    ctx.closePath();
+    ctx.globalAlpha = s.alpha * 0.55;
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var ph = pageHeight();
+    pointerX += (targetPX - pointerX) * 0.04;
+    pointerY += (targetPY - pointerY) * 0.04;
+    for (var i = 0; i < shards.length; i++) {
+      var s = shards[i];
+      /* shard's place on the page, brought into viewport space with a
+         depth-scaled scroll offset so pieces drift past at different rates */
+      var pageY = s.fy * ph;
+      var y = pageY - scrollY * (0.55 + s.depth * 0.45);
+      /* wrap into a band around the viewport so every section has pieces */
+      var band = H * 1.6;
+      y = ((y % band) + band) % band - H * 0.3;
+      var floatY = reduced ? 0 : Math.sin(t * 0.001 * s.speed + s.phase) * s.drift;
+      var floatX = reduced ? 0 : Math.cos(t * 0.0008 * s.speed + s.phase) * s.drift * 0.6;
+      var x = s.fx * W + floatX + pointerX * 14 * s.depth;
+      var yy = y + floatY + pointerY * 10 * s.depth;
+      var rot = s.rot + (reduced ? 0 : t * 0.001 * s.rotSpeed);
+      drawShard(s, x, yy, rot);
+    }
+  }
+
+  var raf = 0;
+  function loop(t) {
+    draw(t);
+    raf = requestAnimationFrame(loop);
+  }
+
   window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", function (e) {
-    ptrT.x = (e.clientX / window.innerWidth) * 2 - 1;
-    ptrT.y = -((e.clientY / window.innerHeight) * 2 - 1);
+  window.addEventListener("scroll", function () {
+    scrollY = window.scrollY || 0;
+    if (reduced) draw(0);
   }, { passive: true });
+  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+    window.addEventListener("pointermove", function (e) {
+      targetPX = e.clientX / Math.max(1, W) - 0.5;
+      targetPY = e.clientY / Math.max(1, H) - 0.5;
+    }, { passive: true });
+  }
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { running = false; cancelAnimationFrame(raf); }
-    else if (!reduced && !running) { running = true; raf = requestAnimationFrame(frame); }
+    if (reduced) return;
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!raf) raf = requestAnimationFrame(loop);
   });
+
   resize();
-  if (reduced) { frame(performance.now()); }
-  else { running = true; raf = requestAnimationFrame(frame); }
+  if (reduced) draw(0);
+  else raf = requestAnimationFrame(loop);
 })();

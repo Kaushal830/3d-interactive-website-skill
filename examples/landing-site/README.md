@@ -1,22 +1,21 @@
 # Landing site — 3d-interactive-website-skill
 
-The public landing page for the skill: install block first, three live demos,
-honest numbers, premium waitlist, FAQ. Message: **“Not a prompt. Tested code.”**
+The public landing page for the skill: centred install block, three live demos,
+honest numbers, premium waitlist, FAQ. Editorial and restrained by design —
+serif display type, hairline rules, numbered sections.
 
 ## Stack (deliberately boring)
 
 Zero dependencies. Plain HTML (all copy is real DOM, so crawlers and link
 previews work without JS), one CSS file, and two small scripts:
 
-- `src/scene.js` — code-generated chrome sculpture (raymarched torus + orb,
-  smooth-min blend). No model file, no texture, no CDN. Falls back to a CSS
-  poster when WebGL is unavailable; renders one static frame under
-  `prefers-reduced-motion`; scroll progress drives the chapter pose.
-- `src/main.js` — install tabs (Claude Code / Cursor / Codex), copy button
-  (Clipboard API with a textarea fallback), chapter-pose system that moves /
-  rescales / re-tints the sculpture per section, masked + staggered section
-  reveals, tilt/glare demo cards, magnetic buttons, cursor glow. All motion
-  is off under `prefers-reduced-motion`; pointer effects are fine-pointer only.
+- `src/scene.js` — many small floating chrome shards distributed down the
+  whole page (Canvas 2D, no model file, no texture, no CDN). They stay in the
+  side gutters so they never sit over text, drift gently, and parallax
+  slightly with scroll and pointer. Static under `prefers-reduced-motion`;
+  the page is complete without canvas.
+- `src/main.js` — install tabs (Claude Code / Codex / Cursor) and the copy
+  button (Clipboard API with a textarea fallback). Nothing else.
 - `build.mjs` — production build: content-hashed CSS/JS, asset URLs rewritten
   for the GitHub Pages project base path, `public/` copied to `dist/`.
 - `serve.mjs` — local preview that serves `dist/` under the same base path
@@ -40,7 +39,7 @@ docs/
 └── pulse/              <- PULSE demo build
 ```
 
-Demo cards link to `…/halo/`, `…/ambre/`, `…/pulse/`; canonical/OG point at
+Demo rows link to `…/halo/`, `…/ambre/`, `…/pulse/`; canonical/OG point at
 the site root. The OG/Twitter card image points at the existing `poster.webp` at the
 Pages root (no separate binary social card is committed).
 
