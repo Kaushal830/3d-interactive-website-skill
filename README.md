@@ -19,10 +19,10 @@ An agent skill that makes your coding agent build **cinema-grade 3D websites**: 
 | Demo | Product | Direction | Source |
 |---|---|---|---|
 | HALO One | Headphones | Black/gold, pedestal | [`examples/halo-demo`](examples/halo-demo) · [live](https://kaushal830.github.io/3d-interactive-website-skill/) |
-| AMBRE | Perfume | Warm ivory/amber editorial, serif | [`examples/ambre-demo`](examples/ambre-demo) |
-| PULSE | Smartwatch | Graphite + electric cyan tech | [`examples/pulse-demo`](examples/pulse-demo) |
+| AMBRE | Perfume | Warm ivory/amber editorial, serif | [`examples/ambre-demo`](examples/ambre-demo) · [live](https://kaushal830.github.io/3d-interactive-website-skill/ambre/) |
+| PULSE | Smartwatch | Graphite + electric cyan tech | [`examples/pulse-demo`](examples/pulse-demo) · [live](https://kaushal830.github.io/3d-interactive-website-skill/pulse/) |
 
-AMBRE and PULSE are source-only for now (run `npm ci && npm run build` inside each); only HALO is deployed to GitHub Pages (`docs/`). Each demo passes `verify.py` desktop + mobile + reduced-motion + no-WebGL with zero console errors and warnings.
+All three demos are live on GitHub Pages from `docs/` (HALO at the root, AMBRE at `docs/ambre/`, PULSE at `docs/pulse/`). Each demo passes `verify.py` desktop + mobile + reduced-motion + no-WebGL with zero console errors and warnings.
 
 ## Install
 
