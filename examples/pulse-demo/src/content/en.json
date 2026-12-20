@@ -1,0 +1,168 @@
+{
+  "build": {
+    "body": [
+      "PULSE is a fictional product. This page is a demo of an open-source skill for coding agents: one prompt, a scroll-driven 3D story, sound, SEO and a performance check.",
+      "The watch on this page is not a downloaded model. It is built in code: an extruded case, a canvas-drawn face, a strap swept along a curve. No external assets, nothing to license."
+    ],
+    "cta": "Get the skill on GitHub",
+    "eyebrow": "This page",
+    "href": "https://github.com/Kaushal830/3d-interactive-website-skill",
+    "title": "Build a site like this"
+  },
+  "chapters": [
+    {
+      "body": "A smartwatch that reads your body the way you read the time. Graphite, glass, one ring of cyan light.",
+      "cta": "Explore",
+      "eyebrow": "PULSE One",
+      "href": "#craft",
+      "title": [
+        "Pulse,",
+        "live"
+      ]
+    },
+    {
+      "body": "A knurled crown for scrolling, one button for everything else. No menus buried three taps deep.",
+      "eyebrow": "01 / Control",
+      "title": [
+        "Turn.",
+        "Press. Done."
+      ]
+    },
+    {
+      "body": "Time, steps, heart rate and blood oxygen on one always-on face, bright enough for noon sun.",
+      "eyebrow": "02 / Display",
+      "title": [
+        "Your day",
+        "at a glance"
+      ]
+    },
+    {
+      "body": "Five optical sensors watch heart, sleep and recovery around the clock, then tell you plainly what changed.",
+      "cta": "See how this site was built",
+      "eyebrow": "03 / Sensors",
+      "href": "#build",
+      "title": [
+        "Never",
+        "asleep"
+      ]
+    }
+  ],
+  "features": {
+    "eyebrow": "Craft",
+    "items": [
+      {
+        "body": "A 1.43-inch face that stays readable outdoors and dims to a whisper at night.",
+        "title": "Always-on AMOLED",
+        "wide": true
+      },
+      {
+        "body": "Five LEDs and a ring of light sample your pulse every second you move.",
+        "title": "Optical heart array"
+      },
+      {
+        "body": "Two weeks between charges, so the watch tracks sleep instead of a cable.",
+        "title": "Fourteen days"
+      },
+      {
+        "body": "Soft, sweat-proof and quick to swap, with a cyan centre line you can spot across a room.",
+        "title": "Fluoroelastomer strap",
+        "wide": true
+      }
+    ],
+    "title": "Built around the wrist"
+  },
+  "footer": {
+    "brand": "PULSE",
+    "links": [
+      {
+        "href": "/#craft",
+        "label": "Craft"
+      },
+      {
+        "href": "/#process",
+        "label": "Process"
+      },
+      {
+        "href": "/#build",
+        "label": "Build yours"
+      }
+    ]
+  },
+  "marquee": [
+    "Always-on display",
+    "14-day battery",
+    "5 ATM",
+    "Graphite case",
+    "Concept demo"
+  ],
+  "meta": {
+    "description": "PULSE One is a fictional smartwatch, built as a demo of the 3d-interactive-website skill: scroll-driven 3D, watch generated in code.",
+    "title": "PULSE One | Smartwatch (concept demo)"
+  },
+  "nav": {
+    "brand": "PULSE",
+    "cta": {
+      "href": "/#build",
+      "label": "Get the skill"
+    },
+    "links": [
+      {
+        "href": "/#craft",
+        "label": "Craft"
+      },
+      {
+        "href": "/#process",
+        "label": "Process"
+      },
+      {
+        "href": "/#build",
+        "label": "Build yours"
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "Process",
+    "items": [
+      {
+        "body": "One rounded square, drawn until the case, crown and strap read as a single object.",
+        "title": "Sketch"
+      },
+      {
+        "body": "The graphite case is cut from one billet, then bead-blasted so it never glares.",
+        "title": "Mill"
+      },
+      {
+        "body": "Every sensor array is checked against a chest strap before it leaves the line.",
+        "title": "Calibrate"
+      },
+      {
+        "body": "A single cyan ring carries the brand: crown, face and sensor back all speak the same light.",
+        "title": "Glow"
+      }
+    ],
+    "title": "From sketch to sensor"
+  },
+  "stats": [
+    {
+      "label": "Battery life",
+      "suffix": "d",
+      "value": 14
+    },
+    {
+      "label": "Case weight",
+      "suffix": "g",
+      "value": 32
+    },
+    {
+      "label": "Water resistance",
+      "suffix": "ATM",
+      "value": 5
+    }
+  ],
+  "ui": {
+    "skip": "Skip to content",
+    "soundOff": "Sound off",
+    "soundOn": "Sound on",
+    "tilt": "Tilt"
+  }
+}

@@ -51,11 +51,12 @@ CLEAN = """(site) => {
 
 problems, written = [], []
 with sync_playwright() as p:
-    browser = p.chromium.launch(args=GL)
+    exe = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE") or None
+    browser = p.chromium.launch(args=GL, executable_path=exe) if exe else p.chromium.launch(args=GL)
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     for route in ROUTES:
         page.goto(BASE + route, wait_until="networkidle")
-        page.wait_for_selector("h1", timeout=15000)
+        page.wait_for_selector("h1", timeout=60000, state="attached")  # h1 sits behind loader/reveal; visibility is not the prerender test
         try:  # let the loader finish so the snapshot is the real page
             page.wait_for_function("!document.querySelector('[data-loader]')", timeout=12000)
         except Exception:

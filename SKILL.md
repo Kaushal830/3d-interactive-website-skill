@@ -179,7 +179,7 @@ Self-contained effects reading the shared `story` state (`<ScrollStory />` must 
 - Docs: `SKILL.md` (this), `DIRECTION.md` brief and copy rules, `QUALITY_BAR.md` scoring, `STUDY_REFERENCE.md`, `ASSETS.md`, `SITE_FEATURES.md`, `SEO.md`, `DEPLOY.md`.
 - `references/` core: `SceneShell`, `SceneRig`, `presets.js`, `ScrollStory`, `ScrollCamera` (hook only — the legacy camera component was removed; never mount a second camera driver beside ScrollStory), `InteractiveMesh`, `ParticleField`, `Loader`, `input.js`, `Sound.js`.
 - `recipes/` effects (table above). `ui/` page kit: `Nav`, `SplitText`, `Marquee`, `Sections`, `Chapters`, `HorizontalScroll`, `Seo`, `Transition`, `i18n`, `SoundToggle`, `TiltToggle`.
-- `templates/` `FullPage.jsx`, `MultiPage.jsx`, `App.jsx`, `RecipeLab.jsx`, `main.jsx`, `index.css`, `index.html`, `favicon.svg`, `content/en.json` + `es.json`, `server/contact-handler.js`.
+- `templates/` `FullPage.jsx`, `MultiPage.jsx`, `ProductLanding.jsx` (vertical: pricing + specs, scaffold with `--product`), `App.jsx`, `RecipeLab.jsx`, `main.jsx`, `index.css`, `index.html`, `favicon.svg`, `content/en.json` + `es.json` + `product.json`, `server/contact-handler.js`. Demos: `examples/halo-demo`, `examples/ambre-demo`, `examples/pulse-demo` (all code-generated models). Free vs premium: `PREMIUM.md`. Real-phone checks: `DEVICE_TEST.md`.
 - `scripts/` `create-site.mjs` (one-command scaffolder), `check-demo-sync.mjs` (demo drift check), `optimize-model.sh`, `verify.py`, `perf.py`, `prerender.py`, `fetch-content.mjs`, `font-to-typeface.mjs`.
 - `assets/` `hero-sculpture.glb` sample model — replace with yours, `poster.svg` starter fallback poster, `fonts/inter-bold.typeface.json` (OFL).
 
@@ -188,7 +188,7 @@ Self-contained effects reading the shared `story` state (`<ScrollStory />` must 
 - Verification is headless software rendering: no real GPU, no real finger touch, no real tilt sensor, no real speakers. Say so; recommend a check on a real phone. `perf.py` fps is only valid for before/after comparison.
 - The bundled knot is a sample model; a site is only as good as its hero model (rubric line 1 caps at 1 without a real one). AI-generated models are usually weaker than purpose-made ones.
 - Bundle weight is real: the full template builds to about 1.56 MB main JS (about 454 KB gzip) plus the hero model. This is a premium hero-site stack, not a lightweight landing page; physics adds about 850 KB gzip lazy-loaded when used.
-- Not tested: a real Resend send, a real CMS, H.264 video in the test browser, the Next.js path (documented, not built), iOS permission flows.
+- Tested headless (Batch 2): contact handler against a mocked Resend (origin, honeypot, escaping, upstream failure), CMS fetch against a local server (valid, missing keys, 404, auth header), sound level on/off, WebM and H.264 video textures playing, prerender + sitemap/robots. Not tested: a real Resend send, a real CMS account, the Next.js path (documented, not built), iOS permission flows, any real device (see DEVICE_TEST.md).
 - The `glass` preset reads as smoked glass. Combining many recipes is heavy; keep to one or two.
 - The skill raises the floor and the polish. It cannot supply a custom model, brand, or art direction the user has not provided.
 
