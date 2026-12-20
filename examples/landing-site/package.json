@@ -1,0 +1,1 @@
+{"description":"Landing site for the 3d-interactive-website agent skill. Zero dependencies; code-generated WebGL hero.","name":"3d-interactive-website-landing","private":true,"scripts":{"build":"node build.mjs","preview":"node serve.mjs"},"type":"module","version":"1.0.0"}

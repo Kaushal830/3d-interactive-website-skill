@@ -3,11 +3,12 @@
 An agent skill that makes your coding agent build **cinema-grade 3D websites**: React Three Fiber, scroll-driven camera, studio lighting, particles, sound, page transitions, a working contact form, prerendered SEO, and a performance check. Not a prompt alone: it ships tested components, templates and scripts the agent copies and runs.
 
 <p align="center">
-  <a href="https://kaushal830.github.io/3d-interactive-website-skill/"><img src="media/halo-demo.gif" alt="HALO One demo site built with this skill: desktop and phone scroll-through" width="760"></a>
+  <a href="https://kaushal830.github.io/3d-interactive-website-skill/halo/"><img src="media/halo-demo.gif" alt="HALO One demo site built with this skill: desktop and phone scroll-through" width="760"></a>
 </p>
 
 <p align="center">
-  <b><a href="https://kaushal830.github.io/3d-interactive-website-skill/">Live demo</a></b> ·
+  <b><a href="https://kaushal830.github.io/3d-interactive-website-skill/">Website</a></b> ·
+  <a href="https://kaushal830.github.io/3d-interactive-website-skill/halo/">Live demo</a> ·
   <a href="media/halo-demo.mp4">Full-quality video</a> ·
   <a href="examples/halo-demo">Demo source</a>
 </p>
@@ -18,11 +19,11 @@ An agent skill that makes your coding agent build **cinema-grade 3D websites**: 
 
 | Demo | Product | Direction | Source |
 |---|---|---|---|
-| HALO One | Headphones | Black/gold, pedestal | [`examples/halo-demo`](examples/halo-demo) · [live](https://kaushal830.github.io/3d-interactive-website-skill/) |
+| HALO One | Headphones | Black/gold, pedestal | [`examples/halo-demo`](examples/halo-demo) · [live](https://kaushal830.github.io/3d-interactive-website-skill/halo/) |
 | AMBRE | Perfume | Warm ivory/amber editorial, serif | [`examples/ambre-demo`](examples/ambre-demo) · [live](https://kaushal830.github.io/3d-interactive-website-skill/ambre/) |
 | PULSE | Smartwatch | Graphite + electric cyan tech | [`examples/pulse-demo`](examples/pulse-demo) · [live](https://kaushal830.github.io/3d-interactive-website-skill/pulse/) |
 
-All three demos are live on GitHub Pages from `docs/` (HALO at the root, AMBRE at `docs/ambre/`, PULSE at `docs/pulse/`). Each demo passes `verify.py` desktop + mobile + reduced-motion + no-WebGL with zero console errors and warnings.
+The [landing site](https://kaushal830.github.io/3d-interactive-website-skill/) (source: [`examples/landing-site`](examples/landing-site)) and all three demos are live on GitHub Pages from `docs/`: landing at the root, HALO at `docs/halo/`, AMBRE at `docs/ambre/`, PULSE at `docs/pulse/`. Each demo passes `verify.py` desktop + mobile + reduced-motion + no-WebGL with zero console errors and warnings.
 
 ## Install
 
