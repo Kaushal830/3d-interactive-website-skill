@@ -17,6 +17,7 @@
     "precision highp float;",
     "uniform vec2 uRes; uniform float uTime; uniform float uProg;",
     "uniform vec2 uPtr; uniform vec2 uOff; uniform float uScale;",
+    "uniform float uTint; uniform float uAlpha;",
     "mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}",
     "mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}",
     "float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);",
@@ -69,7 +70,8 @@
     "    vec3 n = normal(p);",
     "    vec3 r = reflect(rd, n);",
     "    float fres = pow(1. - max(0., dot(-rd, n)), 3.);",
-    "    vec3 tint = mix(vec3(1.), vec3(.82,.93,1.05), clamp(uProg,0.,1.));",
+    "    vec3 tintA = mix(vec3(.88,.96,1.05), vec3(1.08,.92,.68), clamp(uTint*2.,0.,1.));",
+    "    vec3 tint = mix(tintA, vec3(.72,1.02,1.12), clamp(uTint*2.-1.,0.,1.));",
     "    col = env(r) * tint * 1.25;",
     "    col += vec3(.65,.85,1.) * fres * .85;",
     "    vec3 ld = normalize(vec3(-.55,.8,.65));",
@@ -102,13 +104,14 @@
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var U = {};
-  ["uRes","uTime","uProg","uPtr","uOff","uScale"].forEach(function (n) {
+  ["uRes","uTime","uProg","uPtr","uOff","uScale","uTint","uAlpha"].forEach(function (n) {
     U[n] = gl.getUniformLocation(prog, n);
   });
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ptr = { x: 0, y: 0 }, ptrT = { x: 0, y: 0 };
   var progCur = 0, start = performance.now(), raf = 0, running = false;
+  var pose = { x: 0.92, y: 0.08, s: 0.92, tint: 0, alpha: 1 };
 
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 1) * (window.innerWidth < 760 ? 0.8 : 0.85);
@@ -123,15 +126,29 @@
     ptr.y += (ptrT.y - ptr.y) * 0.045;
     var target = window.__scrollProgress || 0;
     progCur += (target - progCur) * 0.06;
-    var aspect = window.innerWidth / Math.max(1, window.innerHeight);
     var mobile = window.innerWidth < 900;
+    var tp = window.__pose;
+    if (tp && !reduced) {
+      var k = 0.07;
+      pose.x += (tp.x - pose.x) * k; pose.y += (tp.y - pose.y) * k;
+      pose.s += (tp.s - pose.s) * k; pose.tint += (tp.tint - pose.tint) * k;
+      pose.alpha += (tp.alpha - pose.alpha) * k;
+    }
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
     gl.uniform1f(U.uTime, t);
     gl.uniform1f(U.uProg, progCur);
     gl.uniform2f(U.uPtr, ptr.x, ptr.y);
-    if (mobile) gl.uniform2f(U.uOff, 0.78, 1.52);
-    else gl.uniform2f(U.uOff, 0.92, 0.08);
-    gl.uniform1f(U.uScale, mobile ? 0.52 : 0.92);
+    if (reduced) {
+      if (mobile) gl.uniform2f(U.uOff, 0.78, 1.52);
+      else gl.uniform2f(U.uOff, 0.92, 0.08);
+      gl.uniform1f(U.uScale, mobile ? 0.52 : 0.92);
+      gl.uniform1f(U.uTint, 0); gl.uniform1f(U.uAlpha, 1);
+    } else {
+      gl.uniform2f(U.uOff, pose.x, pose.y);
+      gl.uniform1f(U.uScale, pose.s);
+      gl.uniform1f(U.uTint, pose.tint);
+      gl.uniform1f(U.uAlpha, pose.alpha);
+    }
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

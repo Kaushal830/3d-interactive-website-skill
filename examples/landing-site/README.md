@@ -13,7 +13,10 @@ previews work without JS), one CSS file, and two small scripts:
   poster when WebGL is unavailable; renders one static frame under
   `prefers-reduced-motion`; scroll progress drives the chapter pose.
 - `src/main.js` — install tabs (Claude Code / Cursor / Codex), copy button
-  (Clipboard API with a textarea fallback), scroll progress.
+  (Clipboard API with a textarea fallback), chapter-pose system that moves /
+  rescales / re-tints the sculpture per section, masked + staggered section
+  reveals, tilt/glare demo cards, magnetic buttons, cursor glow. All motion
+  is off under `prefers-reduced-motion`; pointer effects are fine-pointer only.
 - `build.mjs` — production build: content-hashed CSS/JS, asset URLs rewritten
   for the GitHub Pages project base path, `public/` copied to `dist/`.
 - `serve.mjs` — local preview that serves `dist/` under the same base path
