@@ -1,5 +1,7 @@
 # 3d-interactive-website-skill
 
+[![CI](https://github.com/Kaushal830/3d-interactive-website-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Kaushal830/3d-interactive-website-skill/actions/workflows/ci.yml)
+
 An agent skill that makes your coding agent build **cinema-grade 3D websites**: React Three Fiber, scroll-driven camera, studio lighting, particles, sound, page transitions, a working contact form, prerendered SEO, and a performance check. Not a prompt alone: it ships tested components, templates and scripts the agent copies and runs.
 
 <p align="center">
