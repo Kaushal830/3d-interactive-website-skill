@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold-and-verify:
+    name: Clean-room scaffold + verify.py
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Demo sync check
+        run: node scripts/check-demo-sync.mjs
+
+      - name: Scaffold a clean-room site (installs pinned deps and builds)
+        run: node scripts/create-site.mjs /tmp/clean-room-site
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verify.py dependencies
+        run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+
+      - name: Serve the scaffolded build and run verify.py
+        working-directory: /tmp/clean-room-site
+        run: |
+          npx vite preview --port 4173 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4173/ > /dev/null && break
+            sleep 2
+          done
+          python3 -I "$GITHUB_WORKSPACE/scripts/verify.py" "http://localhost:4173/" verify-out
+
+      - name: Upload verify screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-screenshots
+          path: /tmp/clean-room-site/verify-out
+          if-no-files-found: ignore
+
+  demo-builds:
+    name: Build ${{ matrix.demo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        demo: [halo-demo, ambre-demo, pulse-demo]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/${{ matrix.demo }}/package-lock.json
+
+      - name: Install and build
+        working-directory: examples/${{ matrix.demo }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
