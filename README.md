@@ -51,7 +51,7 @@ echo "For any 3D website task, read .skills/3d-interactive-website/SKILL.md firs
 codex "Build a 3D landing page for <your brand>"
 ```
 
-Tested end to end with Claude Code's skill loader. The Cursor and Codex lines use the `AGENTS.md` convention and have not been run in those tools. Any agent that can read files works the same way (Windsurf, Gemini CLI, Copilot: point it at `SKILL.md`).
+Tested end to end with Claude Code's skill loader. The Codex install path above (clone into `.skills/3d-interactive-website`, `AGENTS.md` pointer) was verified on 25 Dec 2026 with Codex CLI 0.164.0-alpha.9 installed: the documented scaffold command run from that exact layout (`node .skills/3d-interactive-website/scripts/create-site.mjs smoke-site`) installed pinned deps, built cleanly, and passed `verify.py`. Note plainly: that verification ran the documented commands directly, because the test machine's Codex CLI was not signed in to an OpenAI account (`codex exec` returned 401), so a signed-in Codex agent session has not yet driven the skill end to end. The Cursor line uses the same `AGENTS.md` convention and has not been run in Cursor. Any agent that can read files works the same way (Windsurf, Gemini CLI, Copilot: point it at `SKILL.md`).
 
 ## What you get
 

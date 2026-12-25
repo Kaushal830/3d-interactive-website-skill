@@ -1,0 +1,31 @@
+name: Bug report
+description: Something in the skill, scaffold, demos or scripts broke
+labels: [bug]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Coding agent and version
+      placeholder: "e.g. Codex CLI 0.164.0, Claude Code, Cursor"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The exact command or prompt you ran, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Full error output
+      description: Paste the complete output, including any verify.py failures.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Node version, browser/device if visual"
